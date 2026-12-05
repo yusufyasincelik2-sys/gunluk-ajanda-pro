@@ -1,0 +1,35 @@
+{
+  "id": "./Gunluk-Ajanda-Pro.html",
+  "name": "Gündem — Kişisel Ajanda",
+  "short_name": "Gündem",
+  "description": "Günlük görevler, notlar, planlar, alışkanlıklar ve odak zamanlayıcısı içeren kişisel ajanda.",
+  "lang": "tr",
+  "dir": "ltr",
+  "start_url": "./Gunluk-Ajanda-Pro.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FBF5EE",
+  "theme_color": "#D96E50",
+  "categories": ["productivity", "lifestyle"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
