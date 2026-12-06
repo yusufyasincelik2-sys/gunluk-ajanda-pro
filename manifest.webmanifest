@@ -1,11 +1,11 @@
 {
-  "id": "./Gunluk-Ajanda-Pro.html",
+  "id": "./",
   "name": "Gündem — Kişisel Ajanda",
   "short_name": "Gündem",
   "description": "Günlük görevler, notlar, planlar, alışkanlıklar ve odak zamanlayıcısı içeren kişisel ajanda.",
   "lang": "tr",
   "dir": "ltr",
-  "start_url": "./Gunluk-Ajanda-Pro.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",

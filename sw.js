@@ -1,6 +1,7 @@
-const CACHE_NAME = "gundem-ajanda-v1";
+const CACHE_NAME = "gundem-ajanda-v2";
 const APP_SHELL = [
-  "./Gunluk-Ajanda-Pro.html",
+  "./",
+  "./index.html",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
@@ -41,11 +42,11 @@ self.addEventListener("fetch", (event) => {
         .then((response) => {
           if (response && response.ok) {
             const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put("./Gunluk-Ajanda-Pro.html", copy));
+            caches.open(CACHE_NAME).then((cache) => cache.put("./", copy));
           }
           return response;
         })
-        .catch(() => caches.match("./Gunluk-Ajanda-Pro.html"))
+        .catch(() => caches.match("./"))
     );
     return;
   }

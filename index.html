@@ -1,15 +1,1800 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0; url=./Gunluk-Ajanda-Pro.html">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gündem — Kişisel Ajanda</title>
-  <script>
-    window.location.replace("./Gunluk-Ajanda-Pro.html");
-  </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBF5EE" id="themeColorMeta">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Gündem">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<title>Gündem — Kişisel Ajanda</title>
+<style>
+  :root{
+    --bg:#FBF5EE; --surface:#FFFFFF; --surface-2:#F8EDE3; --field:#FFFCF9;
+    --ink:#3F302B; --ink-2:#6B564C; --muted:#8F796D;
+    --primary:#D96E50; --primary-dark:#B95339; --primary-soft:#FCE5DB;
+    --gold:#E0A63F; --gold-soft:#FDF1D8; --gold-ink:#A87618;
+    --sage:#6E9E88; --sage-soft:#E4F1EA; --sage-ink:#4D7C66;
+    --plum:#96708A; --plum-soft:#F3E8F0;
+    --blue:#6E8FB0; --blue-soft:#E6EFF6;
+    --danger:#C85A5A; --danger-soft:#FDECEC;
+    --line:#EADCD1; --shadow:0 10px 34px rgba(102,67,48,.08); --radius:18px;
+    --glow-a:#FDE9DC; --glow-b:#E9F2E9; --sidebar-bg:rgba(255,255,255,.72);
+    --h0:#F1E6DC; --h1:#F5C9B8; --h2:#EDA68C; --h3:#DD7E5F; --h4:#B95339;
+  }
+  [data-theme="dark"]{
+    --bg:#16120F; --surface:#211B17; --surface-2:#2C2420; --field:#1B1613;
+    --ink:#F4EAE1; --ink-2:#D5C3B7; --muted:#A8957F;
+    --primary:#E9805F; --primary-dark:#F5A58D; --primary-soft:#42261D;
+    --gold:#E8B450; --gold-soft:#3A2E17; --gold-ink:#F0C877;
+    --sage:#7FB79E; --sage-soft:#1F3229; --sage-ink:#9ED1B9;
+    --plum:#B58AA8; --plum-soft:#37262F;
+    --blue:#86A9CB; --blue-soft:#202C38;
+    --danger:#E27A7A; --danger-soft:#3A2323;
+    --line:#3A2F28; --shadow:0 10px 34px rgba(0,0,0,.35);
+    --glow-a:#2A1A12; --glow-b:#14231B; --sidebar-bg:rgba(28,22,18,.78);
+    --h0:#2C2420; --h1:#5A3326; --h2:#8E4D37; --h3:#C4694B; --h4:#F08F6E;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--ink);
+    font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    background:radial-gradient(900px 500px at 100% -10%,var(--glow-a) 0%,transparent 60%),
+               radial-gradient(700px 500px at -10% 100%,var(--glow-b) 0%,transparent 55%),var(--bg);
+    background-attachment:fixed;min-height:100vh;
+    transition:background-color .25s,color .25s;
+  }
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  ::selection{background:var(--primary-soft)}
+  :focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  .app{display:flex;min-height:100vh}
+  .sidebar{
+    width:240px;flex:0 0 240px;position:sticky;top:0;height:100vh;
+    padding:24px 16px;display:flex;flex-direction:column;gap:18px;
+    background:var(--sidebar-bg);backdrop-filter:blur(10px);border-right:1px solid var(--line);
+    overflow-y:auto;
+  }
+  .brand{display:flex;align-items:center;gap:12px;padding:4px 8px}
+  .brand-mark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:22px;color:#fff;
+    background:linear-gradient(135deg,var(--primary),var(--gold));box-shadow:0 8px 18px rgba(217,110,80,.28)}
+  .brand strong{display:block;font-size:19px;letter-spacing:-.3px}
+  .brand span{display:block;font-size:11px;color:var(--muted);margin-top:2px;letter-spacing:.4px;text-transform:uppercase}
+
+  .nav{display:flex;flex-direction:column;gap:4px}
+  .nav-label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;padding:0 12px 6px}
+  .nav-btn{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 14px;border:0;border-radius:13px;
+    background:transparent;color:var(--ink-2);font-weight:600;font-size:14px;transition:.18s}
+  .nav-btn .ico{font-size:17px;width:22px;text-align:center}
+  .nav-btn kbd{margin-left:auto;font-size:10px;opacity:.5;font-family:inherit}
+  .nav-btn:hover{background:var(--surface-2);transform:translateX(2px)}
+  .nav-btn.active{background:var(--primary);color:#fff;box-shadow:0 8px 18px rgba(217,110,80,.25)}
+  .nav-btn.active kbd{opacity:.8}
+
+  .mini-timer{display:none;align-items:center;gap:10px;border:1px solid var(--primary);background:var(--primary-soft);
+    border-radius:13px;padding:10px 12px;font-weight:800;color:var(--primary-dark);font-size:14px;text-align:left}
+  .mini-timer.show{display:flex}
+  .mini-timer small{display:block;font-size:10.5px;font-weight:600;color:var(--muted)}
+
+  .quote-card{margin-top:auto;background:linear-gradient(150deg,var(--gold-soft),var(--primary-soft));
+    border:1px solid var(--line);border-radius:16px;padding:16px}
+  .quote-card .q-mark{font-size:22px;color:var(--primary);line-height:1}
+  .quote-card p{margin:6px 0 0;font-size:12.5px;line-height:1.55;font-style:italic;color:var(--ink-2)}
+  .sidebar-foot{display:flex;flex-direction:column;gap:8px}
+  .mini-btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px;font-size:12px;
+    font-weight:600;color:var(--ink-2);text-align:left;transition:.15s}
+  .mini-btn:hover{border-color:var(--primary);color:var(--primary)}
+  .saved-note{font-size:10.5px;color:var(--muted);text-align:center}
+
+  main{flex:1;min-width:0;padding:26px 36px 70px}
+  .main-inner{max-width:1180px;margin:0 auto}
+  .topbar{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:22px;flex-wrap:wrap}
+  .topbar p{margin:0 0 4px;color:var(--primary);font-weight:700;font-size:12px;letter-spacing:1.2px;text-transform:uppercase}
+  .topbar h1{margin:0;font-size:30px;letter-spacing:-.8px}
+  .top-actions{display:flex;align-items:center;gap:8px}
+  .search-btn{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--surface);border-radius:12px;
+    padding:9px 14px;font-size:13px;color:var(--muted);font-weight:600;min-width:170px}
+  .search-btn:hover{border-color:var(--primary);color:var(--primary)}
+  .search-btn kbd{margin-left:auto;font-size:10.5px;border:1px solid var(--line);border-radius:6px;padding:1px 6px;background:var(--surface-2);font-family:inherit}
+  .date-pill{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-size:13px;
+    font-weight:600;color:var(--ink-2);white-space:nowrap}
+  .view{display:none;animation:fade .25s ease}
+  .view.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+  .card h2{margin:0;font-size:16px;letter-spacing:-.2px}
+  .card h3{margin:0;font-size:14px}
+  .card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+  .hint{font-size:12px;color:var(--muted);line-height:1.5}
+  .grid-2{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);gap:18px;align-items:start}
+  .stack{display:flex;flex-direction:column;gap:18px}
+
+  .day-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+  .day-bar .day-title{font-size:17px;font-weight:700;margin-right:6px}
+  input[type=date],input[type=time]{border:1px solid var(--line);background:var(--surface);border-radius:11px;padding:9px 12px;font-size:13px;font-weight:600;color-scheme:inherit}
+  .icon-btn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--surface);
+    display:inline-grid;place-items:center;font-size:15px;color:var(--ink-2);transition:.15s}
+  .icon-btn:hover{background:var(--surface-2);border-color:var(--primary);color:var(--primary)}
+  .btn{border:0;border-radius:11px;padding:10px 16px;font-size:13px;font-weight:700;transition:.16s;
+    background:var(--primary);color:#fff;box-shadow:0 6px 14px rgba(217,110,80,.2)}
+  .btn:hover{background:var(--primary-dark);transform:translateY(-1px)}
+  .btn.ghost{background:var(--surface-2);color:var(--ink-2);box-shadow:none;border:1px solid var(--line)}
+  .btn.ghost:hover{background:var(--primary-soft);color:var(--primary);border-color:var(--primary-soft)}
+  .btn.danger{background:var(--danger)}
+  .btn.small{padding:8px 12px;font-size:12px}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+  .stats.five{grid-template-columns:repeat(5,1fr)}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:15px 16px;position:relative;overflow:hidden}
+  .stat::after{content:"";position:absolute;right:-18px;top:-18px;width:70px;height:70px;border-radius:50%;background:var(--primary-soft);opacity:.7}
+  .stat:nth-child(2)::after{background:var(--sage-soft)}
+  .stat:nth-child(3)::after{background:var(--gold-soft)}
+  .stat:nth-child(4)::after{background:var(--plum-soft)}
+  .stat:nth-child(5)::after{background:var(--blue-soft)}
+  .stat b{display:block;font-size:26px;line-height:1.1;position:relative;z-index:1;letter-spacing:-.8px}
+  .stat span{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;position:relative;z-index:1}
+
+  input[type=text],input[type=number],select,textarea{
+    border:1px solid var(--line);background:var(--field);border-radius:11px;padding:11px 12px;font-size:13px;outline:none;transition:.15s;width:100%}
+  input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+  textarea{resize:vertical;min-height:110px;line-height:1.6}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+  .field label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+  /* Görev formu */
+  .task-form{margin-bottom:14px}
+  .tf-main{display:flex;gap:8px}
+  .tf-opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .tf-opts select,.tf-opts input{width:auto;flex:1;min-width:100px;padding:8px 10px;font-size:12px}
+  .quick-hint{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.6;min-height:18px}
+  .quick-hint code{background:var(--surface-2);padding:1px 6px;border-radius:6px;font-size:10.5px}
+  .quick-hint .tag{display:inline-block;background:var(--primary-soft);color:var(--primary-dark);font-weight:700;padding:1px 8px;border-radius:999px;margin-right:4px}
+  .list-tools{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+  .list-tools select{width:auto;padding:7px 10px;font-size:12px}
+  .toggle{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);font-weight:600;cursor:pointer}
+  .toggle input{width:auto}
+
+  .banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px;
+    background:var(--gold-soft);border:1px solid var(--line);border-radius:13px;padding:11px 14px;font-size:12.5px;color:var(--gold-ink);font-weight:600}
+
+  .task-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .task{display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid var(--line);border-radius:13px;background:var(--field);transition:.15s}
+  .task:hover{border-color:var(--primary);background:var(--surface)}
+  .task[draggable=true]{cursor:grab}
+  .task.dragging{opacity:.4}
+  .task.done{opacity:.6}
+  .task.done .task-text{text-decoration:line-through;color:var(--muted)}
+  .check{flex:0 0 23px;width:23px;height:23px;border-radius:8px;border:2px solid var(--line);background:var(--surface);
+    color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center;line-height:1;padding:0;transition:.15s}
+  .check:hover{border-color:var(--sage)}
+  .task.done .check,.check.on{background:var(--sage);border-color:var(--sage)}
+  .task-body{flex:1;min-width:0}
+  .task-text{font-size:14px;font-weight:600;word-break:break-word}
+  .task-meta{display:flex;gap:6px;margin-top:5px;flex-wrap:wrap}
+  .badge{font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--surface-2);color:var(--ink-2)}
+  .badge.yuksek{background:var(--primary-soft);color:var(--primary-dark)}
+  .badge.orta{background:var(--gold-soft);color:var(--gold-ink)}
+  .badge.dusuk{background:var(--sage-soft);color:var(--sage-ink)}
+  .badge.cat::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--c,var(--gold));margin-right:5px}
+  .badge.late{background:var(--danger-soft);color:var(--danger)}
+  .task-actions{display:flex;gap:2px;opacity:.55;transition:.15s}
+  .task:hover .task-actions,.task:focus-within .task-actions{opacity:1}
+  .del,.act{border:0;background:transparent;color:var(--muted);font-size:15px;line-height:1;padding:6px;border-radius:8px}
+  .del:hover{background:var(--danger-soft);color:var(--danger)}
+  .act:hover{background:var(--surface-2);color:var(--primary)}
+  .empty{text-align:center;padding:26px 16px;color:var(--muted);font-size:13px;line-height:1.6}
+  .empty .big{display:block;font-size:30px;margin-bottom:6px}
+
+  .moods{display:flex;justify-content:space-between;gap:4px}
+  .mood{flex:1;border:1px solid var(--line);background:var(--field);border-radius:13px;padding:10px 2px 8px;text-align:center;transition:.15s}
+  .mood:hover{transform:translateY(-3px);border-color:var(--gold)}
+  .mood span{display:block;font-size:23px;line-height:1.2}
+  .mood small{font-size:9.5px;color:var(--muted);font-weight:700}
+  .mood.selected{background:var(--gold-soft);border-color:var(--gold);box-shadow:0 4px 12px rgba(224,166,63,.18)}
+
+  .upcoming{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+  .upcoming li{display:flex;align-items:center;gap:11px;padding:10px 11px;border-radius:12px;background:var(--field);border:1px solid var(--line)}
+  .up-dot{width:10px;height:10px;border-radius:50%;flex:0 0 10px}
+  .up-name{flex:1;font-size:13px;font-weight:600;min-width:0}
+  .up-name small{display:block;font-size:10.5px;color:var(--muted);font-weight:500;margin-top:2px}
+  .countdown{font-size:10.5px;font-weight:800;background:var(--primary-soft);color:var(--primary-dark);padding:5px 9px;border-radius:999px;white-space:nowrap}
+  .countdown.today{background:var(--sage-soft);color:var(--sage-ink)}
+
+  /* Halka */
+  .ring{--size:66px;width:var(--size);height:var(--size);flex:0 0 var(--size);border-radius:50%;display:grid;place-items:center;
+    background:conic-gradient(var(--primary) var(--p,0%),var(--surface-2) 0);position:relative;font-weight:800}
+  .ring::before{content:"";position:absolute;inset:calc(var(--size)*.1);background:var(--surface);border-radius:50%}
+  .ring>span{position:relative;z-index:1;text-align:center;line-height:1.1;font-size:calc(var(--size)*.22)}
+  .ring>span small{display:block;font-size:10px;color:var(--muted);font-weight:600;margin-top:2px}
+
+  /* Genel bakış */
+  .hero{display:flex;align-items:center;gap:26px;margin-bottom:18px;flex-wrap:wrap;
+    background:linear-gradient(135deg,var(--surface) 0%,var(--primary-soft) 130%)}
+  .hero-main{flex:1;min-width:240px}
+  .hero-main .kicker{margin:0 0 4px;font-size:11.5px;font-weight:700;color:var(--primary);letter-spacing:1px;text-transform:uppercase}
+  .hero-main h2{font-size:26px;letter-spacing:-.6px;margin:0 0 6px}
+  .hero-sub{margin:0 0 14px;color:var(--ink-2);font-size:13.5px;line-height:1.6}
+  .hero-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .hero-stats{display:grid;grid-template-columns:repeat(2,auto);gap:10px 26px}
+  .hero-stats div b{display:block;font-size:20px;letter-spacing:-.4px}
+  .hero-stats div span{font-size:10.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.6px}
+
+  /* Takvim */
+  .cal-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(290px,1fr);gap:18px;align-items:start}
+  .month-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+  .month-head strong{font-size:18px}
+  .weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:6px}
+  .weekdays span{text-align:center;font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;padding-bottom:4px}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .day{min-height:84px;border:1px solid var(--line);border-radius:12px;background:var(--field);padding:7px 7px 6px;text-align:left;transition:.14s;position:relative;overflow:hidden}
+  .day:hover{border-color:var(--primary);transform:translateY(-2px)}
+  .day.other{opacity:.42}
+  .day.today{border-color:var(--primary);background:var(--primary-soft);box-shadow:inset 0 0 0 1px var(--primary)}
+  .day.selected{outline:2px solid var(--gold);outline-offset:-2px}
+  .day-num{font-size:12px;font-weight:800;display:block;margin-bottom:4px}
+  .day.today .day-num{color:var(--primary-dark)}
+  .dots{display:flex;gap:3px;margin-bottom:4px}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--sage)}
+  .dot.pending{background:var(--gold)}
+  .ev-chip{font-size:9px;font-weight:700;padding:2px 5px;border-radius:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;margin-top:2px}
+  .cal-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;font-size:10.5px;color:var(--muted)}
+  .cal-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+  .color-row{display:flex;gap:8px}
+  .swatch{width:30px;height:30px;border-radius:9px;border:3px solid transparent;transition:.15s}
+  .swatch.sel{border-color:var(--ink);transform:scale(1.08)}
+  .event-item{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:11px;background:var(--field);border:1px solid var(--line);margin-bottom:7px}
+  .event-item .ev-line{flex:1;min-width:0}
+  .event-item strong{font-size:12.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .event-item small{font-size:10px;color:var(--muted)}
+
+  /* Alışkanlıklar */
+  .habit-head,.habit-row{display:grid;grid-template-columns:minmax(150px,1.5fr) repeat(7,38px) 86px 44px;gap:6px;align-items:center}
+  .habit-head{font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;text-align:center;padding:0 0 8px}
+  .habit-head span:first-child{text-align:left}
+  .habit-row{padding:9px 0;border-top:1px solid var(--line)}
+  .habit-name{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;min-width:0}
+  .habit-name em{font-style:normal;font-size:20px}
+  .habit-name small{display:block;font-size:10.5px;color:var(--muted);font-weight:500}
+  .hcell{width:34px;height:34px;border-radius:10px;border:2px solid var(--line);background:var(--field);color:#fff;font-weight:800;font-size:14px;transition:.15s;padding:0}
+  .hcell:hover{border-color:var(--sage)}
+  .hcell.on{background:var(--sage);border-color:var(--sage)}
+  .hcell.today{box-shadow:0 0 0 2px var(--gold)}
+  .streak{font-size:12px;font-weight:800;color:var(--primary-dark);text-align:center}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{border:1px dashed var(--line);background:var(--field);border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:600;color:var(--ink-2)}
+  .chip:hover{border-color:var(--primary);color:var(--primary)}
+  .hchip{display:flex;align-items:center;gap:10px;width:100%;border:1px solid var(--line);background:var(--field);border-radius:12px;padding:10px 12px;font-size:13px;font-weight:600;text-align:left;margin-bottom:8px}
+  .hchip.on{background:var(--sage-soft);border-color:var(--sage)}
+  .hchip em{font-style:normal;font-size:18px}
+  .hchip small{margin-left:auto;color:var(--muted);font-weight:700}
+
+  /* Odak */
+  .focus-card{display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+  .seg{display:inline-flex;background:var(--surface-2);border-radius:999px;padding:4px;gap:2px}
+  .seg button{border:0;background:transparent;padding:8px 16px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--muted)}
+  .seg button.active{background:var(--surface);color:var(--primary);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+  #focusTime{font-size:46px;letter-spacing:-1.5px;font-variant-numeric:tabular-nums}
+  .focus-actions{display:flex;gap:10px}
+  .focus-task{width:100%;max-width:380px;text-align:left}
+  .chart.small{height:150px}
+  .chart.small .bar-track{height:100px}
+
+  /* Haftalık */
+  .week-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+  .week-range{font-size:16px;font-weight:700}
+  .chart{display:flex;align-items:flex-end;gap:10px;height:190px;padding-top:10px}
+  .bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;justify-content:flex-end}
+  .bar-track{width:100%;max-width:52px;height:140px;background:var(--surface-2);border-radius:10px;display:flex;align-items:flex-end;overflow:hidden}
+  .bar-fill{width:100%;background:linear-gradient(180deg,var(--gold),var(--primary));border-radius:10px;min-height:4px;transition:height .5s cubic-bezier(.2,.8,.2,1)}
+  .bar-col.today .bar-fill{box-shadow:0 0 0 2px var(--gold) inset}
+  .bar-num{font-size:11px;font-weight:800;color:var(--primary-dark);min-height:14px}
+  .bar-day{font-size:10.5px;font-weight:700;color:var(--muted)}
+  .bar-col.today .bar-day{color:var(--primary)}
+  .dist-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:12px}
+  .dist-row .dist-name{width:86px;font-weight:600;color:var(--ink-2)}
+  .dist-track{flex:1;height:9px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+  .dist-fill{height:100%;border-radius:999px;transition:width .4s}
+  .dist-row b{width:24px;text-align:right;font-size:11px;color:var(--muted)}
+  .mood-week{display:flex;justify-content:space-between;gap:6px}
+  .mood-cell{flex:1;text-align:center;padding:9px 2px;border-radius:11px;background:var(--field);border:1px solid var(--line)}
+  .mood-cell small{display:block;font-size:9.5px;color:var(--muted);font-weight:700;margin-top:3px}
+  .mood-cell span{font-size:21px}
+  .delta{font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;background:var(--sage-soft);color:var(--sage-ink)}
+  .delta.down{background:var(--primary-soft);color:var(--primary-dark)}
+
+  .heat-wrap{overflow-x:auto;padding-bottom:6px}
+  .heat-months,.heat{display:grid;gap:3px;min-width:720px}
+  .heat-months{margin-bottom:5px;font-size:10px;color:var(--muted);font-weight:700}
+  .heat-months span{white-space:nowrap;overflow:visible}
+  .heat{grid-auto-flow:column;grid-template-rows:repeat(7,1fr)}
+  .heat i{aspect-ratio:1;border-radius:3px;background:var(--h0);display:block;min-width:10px}
+  .heat i.l1{background:var(--h1)}.heat i.l2{background:var(--h2)}.heat i.l3{background:var(--h3)}.heat i.l4{background:var(--h4)}
+  .heat i.future{opacity:.25}
+  .heat i.sel{outline:2px solid var(--ink);outline-offset:1px}
+  .heat-legend{display:flex;align-items:center;gap:4px;font-size:10.5px;color:var(--muted);justify-content:flex-end;margin-top:10px}
+  .heat-legend i{width:11px;height:11px;border-radius:3px;display:inline-block;background:var(--h0)}
+  .heat-legend i.l1{background:var(--h1)}.heat-legend i.l2{background:var(--h2)}.heat-legend i.l3{background:var(--h3)}.heat-legend i.l4{background:var(--h4)}
+
+  /* Planlar */
+  .filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+  .filter{border:1px solid var(--line);background:var(--field);border-radius:999px;padding:7px 14px;font-size:11.5px;font-weight:700;color:var(--ink-2)}
+  .filter.active{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+  .plan-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:14px}
+  .plan{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:var(--shadow);
+    display:flex;flex-direction:column;gap:10px;border-top:4px solid var(--sage)}
+  .plan[data-status="Planlandı"]{border-top-color:var(--blue)}
+  .plan[data-status="Devam ediyor"]{border-top-color:var(--gold)}
+  .plan[data-status="Tamamlandı"]{border-top-color:var(--sage)}
+  .plan-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+  .plan-head h3{font-size:14.5px;line-height:1.3}
+  .plan-desc{font-size:12px;color:var(--muted);line-height:1.55;white-space:pre-wrap;word-break:break-word}
+  .pbar{height:7px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+  .pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--primary));border-radius:999px;transition:width .4s}
+  .pbar-label{display:flex;justify-content:space-between;font-size:10.5px;font-weight:700;color:var(--muted);margin-top:-4px}
+  .steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+  .step{display:flex;align-items:center;gap:9px;font-size:12.5px}
+  .step .check{flex:0 0 18px;width:18px;height:18px;border-radius:6px;font-size:11px}
+  .step.done span{text-decoration:line-through;color:var(--muted)}
+  .step span{flex:1;word-break:break-word}
+  .step .del{padding:2px 5px;font-size:13px}
+  .step-add{display:flex;gap:6px}
+  .step-add input{padding:7px 10px;font-size:12px}
+  .plan-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:auto}
+  .plan-foot select{width:auto;flex:1;min-width:120px;padding:7px 9px;font-size:11.5px;font-weight:700}
+  .plan-date{font-size:10.5px;font-weight:700;color:var(--muted);background:var(--surface-2);padding:6px 9px;border-radius:8px}
+  .plan-date.late{background:var(--danger-soft);color:var(--danger)}
+  .progress-card{display:flex;align-items:center;gap:16px}
+  .progress-info{flex:1}
+  .progress-info strong{display:block;font-size:14px;margin-bottom:3px}
+  .progress-info small{font-size:11.5px;color:var(--muted)}
+
+  /* Dialog */
+  dialog{border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--ink);padding:0;width:min(520px,92vw);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+  dialog::backdrop{background:rgba(25,14,8,.5);backdrop-filter:blur(3px)}
+  .dlg{padding:24px}
+  .dlg h2{margin:0 0 16px;font-size:18px}
+  .dlg-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+  .dlg hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+  .data-btns{display:flex;gap:8px;flex-wrap:wrap}
+  #palette{width:min(620px,94vw);align-self:start;margin-top:12vh}
+  .pal-input{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:18px 20px;font-size:16px;background:transparent}
+  .pal-input:focus{box-shadow:none}
+  .pal-list{list-style:none;margin:0;padding:8px;max-height:52vh;overflow:auto}
+  .pal-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:11px;cursor:pointer}
+  .pal-item.sel,.pal-item:hover{background:var(--primary-soft)}
+  .pal-item .pi{width:24px;text-align:center;font-size:16px}
+  .pal-item b{display:block;font-size:13.5px;font-weight:600;word-break:break-word}
+  .pal-item small{color:var(--muted);font-size:11px}
+  .pal-foot{border-top:1px solid var(--line);padding:9px 16px;font-size:11px;color:var(--muted);display:flex;gap:14px}
+  .pal-section{padding:8px 12px 2px;font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.8px}
+
+  .toast{position:fixed;right:24px;bottom:24px;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;
+    font-size:13px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.25);opacity:0;transform:translateY(12px);
+    pointer-events:none;transition:.25s;z-index:200;display:flex;gap:14px;align-items:center;max-width:90vw}
+  .toast.show{opacity:1;transform:none;pointer-events:auto}
+  .toast button{border:0;background:transparent;color:var(--gold);font-weight:800;font-size:13px;padding:0;text-decoration:underline}
+  .divider{height:1px;background:var(--line);margin:16px 0}
+  .row-between{display:flex;align-items:center;justify-content:space-between;gap:10px}
+
+  @media(max-width:1000px){
+    .grid-2,.cal-layout{grid-template-columns:1fr}
+    .stats,.stats.five{grid-template-columns:repeat(2,1fr)}
+  }
+  @media(max-width:760px){
+    .app{flex-direction:column}
+    .sidebar{position:fixed;bottom:0;top:auto;left:0;right:0;width:100%;height:auto;flex:none;padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:50;
+      border-right:0;border-top:1px solid var(--line);flex-direction:row;gap:0;overflow:visible}
+    .brand,.quote-card,.sidebar-foot,.nav-label,.mini-timer{display:none!important}
+    .nav{flex-direction:row;width:100%;justify-content:space-around}
+    .nav-btn{flex-direction:column;gap:2px;font-size:10px;padding:7px 4px;justify-content:center;text-align:center;width:auto;flex:1}
+    .nav-btn kbd{display:none}
+    .nav-btn:hover{transform:none}
+    main{padding:calc(20px + env(safe-area-inset-top)) 16px calc(100px + env(safe-area-inset-bottom))}
+    .topbar h1{font-size:24px}
+    .search-btn{min-width:0}.search-btn span,.search-btn kbd{display:none}
+    .habit-head,.habit-row{grid-template-columns:minmax(110px,1fr) repeat(7,30px) 40px}
+    .habit-head .hh-rate,.habit-row .hr-rate{display:none}
+    .hcell{width:28px;height:28px}
+    .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+  }
+  @media print{
+    .sidebar,.day-bar,.btn,.icon-btn,.task-form,.filters,.mini-btn,.top-actions,.task-actions{display:none!important}
+    main{padding:0}.card{box-shadow:none;break-inside:avoid}
+    body{background:#fff}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-  <p>Uygulamaya yönlendiriliyor... <a href="./Gunluk-Ajanda-Pro.html">Buraya tıklayın</a>.</p>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">✦</div>
+      <div><strong>Gündem</strong><span>Kişisel Ajanda</span></div>
+    </div>
+
+    <nav class="nav" id="nav" aria-label="Ana gezinme">
+      <div class="nav-label">Çalışma Alanı</div>
+    </nav>
+
+    <button class="mini-timer" id="miniTimer" title="Odak ekranına git"><span>🍅</span><span><span id="miniTime">25:00</span><small id="miniLabel">Odak</small></span></button>
+
+    <div class="quote-card">
+      <div class="q-mark">“</div>
+      <p id="quote"></p>
+    </div>
+
+    <div class="sidebar-foot">
+      <button class="mini-btn" id="settingsBtn">⚙️ &nbsp;Ayarlar &amp; Veri</button>
+      <div class="saved-note" id="savedNote">Veriler bu tarayıcıda saklanır</div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="main-inner">
+      <header class="topbar">
+        <div>
+          <p id="top-kicker">Genel Bakış</p>
+          <h1 id="top-title">Günün özeti</h1>
+        </div>
+        <div class="top-actions">
+          <button class="search-btn" id="searchBtn" aria-label="Ara veya komut çalıştır">⌕ <span>Ara veya komut…</span><kbd>Ctrl K</kbd></button>
+          <button class="icon-btn" id="installBtn" title="Uygulamayı yükle" aria-label="Uygulamayı yükle" hidden>📲</button>
+          <button class="icon-btn" id="themeBtn" title="Temayı değiştir" aria-label="Temayı değiştir">🌗</button>
+          <div class="date-pill" id="top-date"></div>
+        </div>
+      </header>
+
+      <!-- GENEL BAKIŞ -->
+      <section class="view active" id="view-overview">
+        <div class="card hero" id="hero"></div>
+        <div class="grid-2">
+          <div class="stack">
+            <div class="card">
+              <div class="card-head"><h2>🎯 Bugünün Odağı</h2><button class="btn ghost small" data-go="daily">Tüm görevler →</button></div>
+              <ul class="task-list" id="ovTasks"></ul>
+            </div>
+            <div class="card">
+              <div class="card-head"><h2>📈 Son 7 Gün</h2><span class="hint">Tamamlanan görev</span></div>
+              <div class="chart small" id="ovChart"></div>
+            </div>
+          </div>
+          <div class="stack">
+            <div class="card">
+              <div class="card-head"><h2>🔁 Bugünkü Alışkanlıklar</h2><button class="btn ghost small" data-go="habits">Yönet</button></div>
+              <div id="ovHabits"></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h2>📌 Yaklaşan Günler</h2></div>
+              <ul class="upcoming" id="ovUpcoming"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GÜNLÜK -->
+      <section class="view" id="view-daily">
+        <div class="day-bar">
+          <button class="icon-btn" id="prevDay" title="Önceki gün" aria-label="Önceki gün">‹</button>
+          <input type="date" id="dailyDate" aria-label="Tarih seç">
+          <button class="icon-btn" id="nextDay" title="Sonraki gün" aria-label="Sonraki gün">›</button>
+          <button class="btn ghost small" id="todayBtn">Bugün</button>
+          <span class="day-title" id="dailyDayName"></span>
+        </div>
+        <div class="stats" id="dailyStats"></div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h2>✅ Görevlerim</h2><span class="hint" id="dailyTaskHint"></span></div>
+            <div id="carryBanner"></div>
+            <form class="task-form" id="taskForm" autocomplete="off">
+              <div class="tf-main">
+                <input type="text" id="taskInput" placeholder="Ne yapacaksın? Örn: Rapor yaz #iş !yüksek 14:30" maxlength="160" required aria-label="Yeni görev">
+                <button class="btn" type="submit">Ekle</button>
+              </div>
+              <div class="tf-opts">
+                <select id="taskPriority" title="Öncelik" aria-label="Öncelik">
+                  <option value="dusuk">Düşük öncelik</option><option value="orta" selected>Orta öncelik</option><option value="yuksek">Yüksek öncelik</option>
+                </select>
+                <select id="taskCategory" title="Kategori" aria-label="Kategori"></select>
+                <input type="time" id="taskTime" title="Saat" aria-label="Saat">
+                <select id="taskRepeat" title="Tekrar" aria-label="Tekrar">
+                  <option value="">Tekrar yok</option><option value="daily">Her gün</option><option value="weekdays">Hafta içi</option><option value="weekly">Her hafta</option>
+                </select>
+              </div>
+              <div class="quick-hint" id="quickHint"></div>
+            </form>
+            <div class="list-tools">
+              <select id="taskSort" aria-label="Sıralama">
+                <option value="manual">Sıra: Elle (sürükle)</option><option value="time">Sıra: Saate göre</option><option value="priority">Sıra: Önceliğe göre</option>
+              </select>
+              <label class="toggle"><input type="checkbox" id="hideDone"> Tamamlananları gizle</label>
+            </div>
+            <ul class="task-list" id="taskList"></ul>
+          </div>
+
+          <div class="stack">
+            <div class="card">
+              <div class="card-head"><h2>📝 Günlük Not</h2><span class="hint">Otomatik kaydedilir</span></div>
+              <textarea id="dailyNote" placeholder="Bugün hakkında notların, gözlemlerin, aklında kalanlar..." aria-label="Günlük not"></textarea>
+            </div>
+            <div class="card">
+              <div class="card-head"><h2>🙂 Ruh Hali</h2><span class="hint">Nasıl hissediyorsun?</span></div>
+              <div class="moods" id="moodRow"></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h2>🔁 Alışkanlıklar</h2><button class="btn ghost small" data-go="habits">Yönet</button></div>
+              <div id="dailyHabits"></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h2>📌 Yaklaşan Önemli Günler</h2></div>
+              <ul class="upcoming" id="upcomingList"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAKVİM -->
+      <section class="view" id="view-calendar">
+        <div class="cal-layout">
+          <div class="card">
+            <div class="month-head">
+              <strong id="monthTitle"></strong>
+              <div style="display:flex;gap:8px">
+                <button class="icon-btn" id="prevMonth" aria-label="Önceki ay">‹</button>
+                <button class="btn ghost small" id="thisMonth">Bugün</button>
+                <button class="icon-btn" id="nextMonth" aria-label="Sonraki ay">›</button>
+              </div>
+            </div>
+            <div class="weekdays"><span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span>Cmt</span><span>Paz</span></div>
+            <div class="cal-grid" id="calGrid"></div>
+            <div class="cal-legend">
+              <span><i style="background:var(--sage)"></i> Tamamlanan görev</span>
+              <span><i style="background:var(--gold)"></i> Bekleyen görev</span>
+              <span><i style="background:var(--primary)"></i> Önemli gün</span>
+              <span>🎯 Plan hedefi · Güne tıklayarak detayına git.</span>
+            </div>
+          </div>
+          <div class="stack">
+            <div class="card">
+              <div class="card-head"><h2 id="eventFormTitle">🎉 Önemli Gün Ekle</h2></div>
+              <form id="eventForm">
+                <div class="field"><label for="evTitle">Başlık</label><input type="text" id="evTitle" placeholder="Örn. Anneannemin doğum günü" maxlength="60" required></div>
+                <div class="field"><label for="evDate">Tarih</label><input type="date" id="evDate" required></div>
+                <div class="field"><label for="evType">Tür</label>
+                  <select id="evType">
+                    <option>Doğum Günü</option><option>Yıl Dönümü</option><option>Resmî / Özel Gün</option>
+                    <option>Teslim Tarihi</option><option>Toplantı</option><option>Hatırlatma</option><option>Diğer</option>
+                  </select>
+                </div>
+                <div class="field"><label>Renk</label><div class="color-row" id="colorRow"></div></div>
+                <label class="toggle" style="margin-bottom:14px"><input type="checkbox" id="evRecurring"> Her yıl tekrar et</label>
+                <div style="display:flex;gap:8px">
+                  <button class="btn" type="submit" id="evSubmit" style="flex:1">Takvime ekle</button>
+                  <button class="btn ghost" type="button" id="evCancel" hidden>Vazgeç</button>
+                </div>
+              </form>
+            </div>
+            <div class="card">
+              <div class="card-head"><h2>🗓️ Kayıtlı Günler</h2><span class="hint" id="eventCount"></span></div>
+              <div id="eventList" style="max-height:330px;overflow:auto"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ALIŞKANLIKLAR -->
+      <section class="view" id="view-habits">
+        <div class="card" style="margin-bottom:18px">
+          <div class="card-head"><h2>➕ Yeni Alışkanlık</h2></div>
+          <form id="habitForm" style="display:flex;gap:8px;flex-wrap:wrap">
+            <select id="habitIcon" style="width:80px;font-size:16px" aria-label="Simge">
+              <option>💧</option><option>📖</option><option>🏃</option><option>🧘</option><option>😴</option><option>🥗</option><option>💻</option><option>✍️</option><option>🎸</option><option>🌿</option><option>⭐</option>
+            </select>
+            <input type="text" id="habitName" placeholder="Örn. Günde 2 litre su iç" maxlength="50" required style="flex:1;min-width:200px" aria-label="Alışkanlık adı">
+            <button class="btn" type="submit">Ekle</button>
+          </form>
+          <div id="habitSuggest" style="margin-top:14px"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>🔁 Son 7 Gün</h2><span class="hint">Kutuya tıklayarak işaretle (geçmiş günleri de düzeltebilirsin)</span></div>
+          <div id="habitTable"></div>
+        </div>
+      </section>
+
+      <!-- ODAK -->
+      <section class="view" id="view-focus">
+        <div class="grid-2">
+          <div class="card focus-card">
+            <div class="seg" id="focusModes" role="tablist">
+              <button data-mode="focus" class="active">Odak</button>
+              <button data-mode="short">Kısa mola</button>
+              <button data-mode="long">Uzun mola</button>
+            </div>
+            <div class="ring" id="focusRing" style="--size:250px"><span><b id="focusTime">25:00</b><small id="focusState">Hazır</small></span></div>
+            <div class="field focus-task">
+              <label for="focusTask">Odaklanılan görev (bugünden)</label>
+              <select id="focusTask"></select>
+            </div>
+            <div class="focus-actions">
+              <button class="btn" id="focusToggle" style="min-width:120px">▶ Başlat</button>
+              <button class="btn ghost" id="focusReset">↺ Sıfırla</button>
+              <button class="btn ghost" id="focusSkip">⏭ Atla</button>
+            </div>
+          </div>
+          <div class="stack">
+            <div class="stats" id="focusStats" style="grid-template-columns:repeat(2,1fr);margin-bottom:0"></div>
+            <div class="card">
+              <div class="card-head"><h2>⏱️ Son 7 Gün</h2><span class="hint">Odak dakikası</span></div>
+              <div class="chart small" id="focusChart"></div>
+            </div>
+            <div class="card">
+              <h2 style="margin-bottom:8px">💡 Pomodoro Tekniği</h2>
+              <p class="hint">25 dakika kesintisiz çalış, 5 dakika dinlen. Her 4 turdan sonra uzun mola ver. Süreleri Ayarlar'dan değiştirebilirsin. Sekme arka plandayken bile sayaç doğru çalışır.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ANALİZ -->
+      <section class="view" id="view-weekly">
+        <div class="week-bar">
+          <div><div class="week-range" id="weekRange"></div><div class="hint" id="weekNote"></div></div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span class="delta" id="weekDelta"></span>
+            <button class="icon-btn" id="prevWeek" aria-label="Önceki hafta">‹</button>
+            <button class="btn ghost small" id="thisWeek">Bu hafta</button>
+            <button class="icon-btn" id="nextWeek" aria-label="Sonraki hafta">›</button>
+          </div>
+        </div>
+        <div class="stats" id="weekStats"></div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><h2>📈 Günlük Tamamlama</h2><span class="hint">Tamamlanan görev sayısı</span></div>
+            <div class="chart" id="weekChart"></div>
+            <div class="divider"></div>
+            <div class="card-head"><h3>Kategori Dağılımı</h3></div>
+            <div id="weekDist"></div>
+          </div>
+          <div class="stack">
+            <div class="card"><div class="card-head"><h2>😊 Haftanın Ruh Hali</h2></div><div class="mood-week" id="weekMoods"></div></div>
+            <div class="card">
+              <div class="card-head"><h2>🌿 Haftalık Değerlendirme</h2><span class="hint">Otomatik kaydedilir</span></div>
+              <textarea id="weekReflection" placeholder="Bu hafta neyi iyi yaptın? Neleri geliştirmek istersin?" aria-label="Haftalık değerlendirme"></textarea>
+            </div>
+            <div class="card" id="weekHighlights"></div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:18px">
+          <div class="card-head"><h2>🔥 Yıllık Aktivite</h2><span class="hint">Görev + alışkanlık + odak turu · kareye tıkla</span></div>
+          <div class="stats five" id="lifeStats"></div>
+          <div class="heat-wrap"><div class="heat-months" id="heatMonths"></div><div class="heat" id="heat"></div></div>
+          <div class="heat-legend">Az <i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> Çok</div>
+        </div>
+      </section>
+
+      <!-- PLANLAR -->
+      <section class="view" id="view-plans">
+        <div class="card" style="margin-bottom:18px">
+          <div class="progress-card">
+            <div class="ring" id="planRing"><span>0%</span></div>
+            <div class="progress-info"><strong>Planlarının durumu</strong><small id="planProgressText">Henüz plan eklenmedi.</small></div>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:18px">
+          <div class="card-head"><h2 id="planFormTitle">🎯 Yeni Plan Ekle</h2></div>
+          <form id="planForm">
+            <div class="field"><label for="planTitle">Plan adı</label><input type="text" id="planTitle" placeholder="Örn. İngilizce B2 seviyesine ulaşmak" maxlength="90" required></div>
+            <div class="field"><label for="planDesc">Açıklama</label><textarea id="planDesc" placeholder="Nasıl ilerleyeceksin?" style="min-height:70px"></textarea></div>
+            <div class="field"><label for="planSteps">Adımlar (her satıra bir adım)</label><textarea id="planSteps" placeholder="Günde 20 kelime çalış&#10;Haftada 1 deneme sınavı çöz" style="min-height:70px"></textarea></div>
+            <div class="form-row">
+              <div class="field"><label for="planDate">Hedef tarih</label><input type="date" id="planDate"></div>
+              <div class="field"><label for="planStatus">Durum</label><select id="planStatus"><option>Planlandı</option><option>Devam ediyor</option><option>Tamamlandı</option></select></div>
+            </div>
+            <div style="display:flex;gap:8px"><button class="btn" type="submit" id="planSubmit">Planı kaydet</button><button class="btn ghost" type="button" id="planCancel" hidden>Vazgeç</button></div>
+          </form>
+        </div>
+        <div class="card">
+          <div class="card-head"><h2>📋 Planlarım</h2><span class="hint" id="planCount"></span></div>
+          <div class="filters" id="planFilters">
+            <button class="filter active" data-filter="Tümü">Tümü</button>
+            <button class="filter" data-filter="Planlandı">Planlandı</button>
+            <button class="filter" data-filter="Devam ediyor">Devam ediyor</button>
+            <button class="filter" data-filter="Tamamlandı">Tamamlandı</button>
+          </div>
+          <div class="plan-grid" id="planGrid"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- Görev düzenleme -->
+<dialog id="taskDlg"><form method="dialog" class="dlg" id="taskDlgForm">
+  <h2>✎ Görevi düzenle</h2>
+  <div class="field"><label for="tdText">Görev</label><input type="text" id="tdText" maxlength="160" required></div>
+  <div class="form-row">
+    <div class="field"><label for="tdDate">Tarih</label><input type="date" id="tdDate" required></div>
+    <div class="field"><label for="tdTime">Saat</label><input type="time" id="tdTime"></div>
+  </div>
+  <div class="form-row">
+    <div class="field"><label for="tdPrio">Öncelik</label><select id="tdPrio"><option value="dusuk">Düşük</option><option value="orta">Orta</option><option value="yuksek">Yüksek</option></select></div>
+    <div class="field"><label for="tdCat">Kategori</label><select id="tdCat"></select></div>
+  </div>
+  <div class="field"><label for="tdRepeat">Tekrar</label><select id="tdRepeat"><option value="">Tekrar yok</option><option value="daily">Her gün</option><option value="weekdays">Hafta içi</option><option value="weekly">Her hafta</option></select></div>
+  <div class="field"><label for="tdNote">Not</label><textarea id="tdNote" style="min-height:70px" placeholder="Ayrıntılar..."></textarea></div>
+  <div class="dlg-actions"><button class="btn ghost" value="cancel" formnovalidate>Vazgeç</button><button class="btn" value="save">Kaydet</button></div>
+</form></dialog>
+
+<!-- Ayarlar -->
+<dialog id="settingsDlg"><form method="dialog" class="dlg" id="settingsForm">
+  <h2>⚙️ Ayarlar</h2>
+  <div class="field"><label for="setName">Adın (karşılama mesajı için)</label><input type="text" id="setName" maxlength="30" placeholder="İsteğe bağlı"></div>
+  <div class="field"><label for="setTheme">Tema</label><select id="setTheme"><option value="auto">Otomatik (sistem)</option><option value="light">Açık</option><option value="dark">Koyu</option></select></div>
+  <div class="form-row">
+    <div class="field"><label for="setFocus">Odak (dk)</label><input type="number" id="setFocus" min="1" max="120"></div>
+    <div class="field"><label for="setShort">Kısa mola (dk)</label><input type="number" id="setShort" min="1" max="60"></div>
+  </div>
+  <div class="field"><label for="setLong">Uzun mola (dk)</label><input type="number" id="setLong" min="1" max="90"></div>
+  <hr>
+  <div class="field"><label>Veri</label>
+    <div class="data-btns">
+      <button type="button" class="btn ghost small" id="exportBtn">↧ Yedekle (.json)</button>
+      <button type="button" class="btn ghost small" id="importBtn">↥ Yedekten yükle</button>
+      <button type="button" class="btn ghost small" id="icsBtn">📆 Takvim (.ics)</button>
+      <button type="button" class="btn ghost small" id="printBtn">🖨️ Yazdır</button>
+      <button type="button" class="btn danger small" id="resetBtn">↺ Hepsini sıfırla</button>
+    </div>
+    <input type="file" id="importFile" accept="application/json,.json" hidden>
+  </div>
+  <p class="hint"><b>Kısayollar:</b> <code>Ctrl K</code> veya <code>/</code> arama · <code>n</code> yeni görev · <code>t</code> bugün · <code>1–7</code> görünümler. Görev kutusunda: <code>#iş</code> kategori, <code>!yüksek</code> öncelik, <code>14:30</code> saat, <code>@yarın</code> / <code>@cuma</code> tarih, <code>*günlük</code> tekrar.</p>
+  <div class="dlg-actions"><button class="btn ghost" value="cancel" formnovalidate>Kapat</button><button class="btn" value="save">Kaydet</button></div>
+</form></dialog>
+
+<!-- Komut paleti -->
+<dialog id="palette" aria-label="Arama ve komutlar">
+  <input type="text" class="pal-input" id="palInput" placeholder="Görev, not, plan, etkinlik ara… veya komut yaz" autocomplete="off" aria-label="Ara">
+  <ul class="pal-list" id="palList" role="listbox"></ul>
+  <div class="pal-foot"><span>↑↓ gezin</span><span>↵ aç</span><span>Esc kapat</span></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ================= Sabitler & yardımcılar ================= */
+  const KEY = "gundem-ajanda-v2", OLD_KEY = "gundem-ajanda-v1";
+  const $ = (s, r=document) => r.querySelector(s);
+  const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+  const pad = n => String(n).padStart(2,"0");
+  const toKey = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+  const fromKey = k => { const [y,m,d]=k.split("-").map(Number); return new Date(y,m-1,d); };
+  const todayKey = () => toKey(new Date());
+  const addDays = (k,n) => { const d=fromKey(k); d.setDate(d.getDate()+n); return toKey(d); };
+  const MONTHS = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+  const DAYS_LONG = ["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
+  const DAYS_SHORT = ["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"];
+  const MOODS = [["😞","Çok kötü"],["🙁","Kötü"],["😐","Orta"],["🙂","İyi"],["😄","Harika"]];
+  const PRIO_LABEL = { dusuk:"Düşük", orta:"Orta", yuksek:"Yüksek" };
+  const PRIO_ORDER = { yuksek:0, orta:1, dusuk:2 };
+  const CATS = ["İş","Özel","Sağlık","Öğrenme","Diğer"];
+  const CAT_COLORS = {"İş":"#D96E50","Özel":"#96708A","Sağlık":"#6E9E88","Öğrenme":"#6E8FB0","Diğer":"#E0A63F"};
+  const COLORS = ["#D96E50","#E0A63F","#6E9E88","#96708A","#6E8FB0"];
+  const STATUSES = ["Planlandı","Devam ediyor","Tamamlandı"];
+  const REPEAT_LABEL = { daily:"Her gün", weekdays:"Hafta içi", weekly:"Her hafta" };
+  const VIEWS = [
+    {id:"overview",icon:"🏠",title:"Genel Bakış",kicker:"Genel Bakış",head:"Günün özeti"},
+    {id:"daily",icon:"☀️",title:"Günlük",kicker:"Günlük Kayıt",head:"Bugün neler yaptın?"},
+    {id:"calendar",icon:"📅",title:"Takvim",kicker:"Takvim & Önemli Günler",head:"Zamanını görünür kıl"},
+    {id:"habits",icon:"🔁",title:"Alışkanlıklar",kicker:"Alışkanlık Takibi",head:"İstikrar süper güçtür"},
+    {id:"focus",icon:"🍅",title:"Odak",kicker:"Pomodoro",head:"Derin çalışma zamanı"},
+    {id:"weekly",icon:"📊",title:"Analiz",kicker:"Haftalık Analiz",head:"Çabanın karşılığını gör"},
+    {id:"plans",icon:"🎯",title:"Planlarım",kicker:"Planlarım",head:"Büyük hedefler, küçük adımlar"}
+  ];
+  const QUOTES = [
+    "Küçük adımlar, büyük değişimlerin başlangıcıdır.","Bugün yapabildiğin şey, yarının kolaylığıdır.",
+    "Mükemmel değil, istikrarlı ol.","Zamanını planlamak, kendine değer vermektir.","Her tamamlanan görev bir zaferdir.",
+    "Başlamak için mükemmel olmak zorunda değilsin; ama mükemmel olmak için başlamak zorundasın.",
+    "Odak, 'hayır' diyebilme sanatıdır.","Disiplin, ne istediğin ile ne en çok istediğin arasındaki köprüdür.",
+    "Yavaş ilerlemek, hiç ilerlememekten iyidir.","Bugünün işini yarına bırakma; yarının işine bugünden hazırlan."
+  ];
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+  const uid = () => (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now()+"-"+Math.random().toString(36).slice(2);
+  const norm = s => String(s ?? "").toLocaleLowerCase("tr").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i");
+  const isHex = c => /^#[0-9a-f]{6}$/i.test(c);
+  const isDateKey = k => /^\d{4}-\d{2}-\d{2}$/.test(k||"");
+
+  const defaultEvents = () => [
+    { id:"holiday-1", title:"Yılbaşı", date:"01-01", type:"Resmî / Özel Gün", color:COLORS[4], recurring:true },
+    { id:"holiday-2", title:"Ulusal Egemenlik ve Çocuk Bayramı", date:"04-23", type:"Resmî / Özel Gün", color:COLORS[2], recurring:true },
+    { id:"holiday-6", title:"Emek ve Dayanışma Günü", date:"05-01", type:"Resmî / Özel Gün", color:COLORS[1], recurring:true },
+    { id:"holiday-7", title:"Atatürk'ü Anma, Gençlik ve Spor Bayramı", date:"05-19", type:"Resmî / Özel Gün", color:COLORS[0], recurring:true },
+    { id:"holiday-8", title:"Demokrasi ve Milli Birlik Günü", date:"07-15", type:"Resmî / Özel Gün", color:COLORS[3], recurring:true },
+    { id:"holiday-3", title:"Zafer Bayramı", date:"08-30", type:"Resmî / Özel Gün", color:COLORS[2], recurring:true },
+    { id:"holiday-4", title:"Cumhuriyet Bayramı", date:"10-29", type:"Resmî / Özel Gün", color:COLORS[0], recurring:true },
+    { id:"holiday-5", title:"Atatürk'ü Anma Günü", date:"11-10", type:"Resmî / Özel Gün", color:COLORS[3], recurring:true }
+  ];
+
+  /* ================= Durum & kalıcılık ================= */
+  function blank(){
+    return { v:2, tasks:{}, notes:{}, moods:{}, events:defaultEvents(), plans:[], weekNotes:{}, habits:[], focus:{},
+      settings:{ theme:"auto", name:"", focusMin:25, breakMin:5, longBreakMin:15 } };
+  }
+  function normalize(d){
+    const b = blank();
+    if(!d || typeof d !== "object") return b;
+    const obj = v => (v && typeof v === "object" && !Array.isArray(v)) ? v : {};
+    const arr = v => Array.isArray(v) ? v : [];
+    const s = b;
+    const tasks = obj(d.tasks);
+    s.tasks = {};
+    Object.keys(tasks).forEach(k => {
+      if(!isDateKey(k) || !Array.isArray(tasks[k])) return;
+      s.tasks[k] = tasks[k].filter(t => t && typeof t === "object" && String(t.text||"").trim()).map(t => ({
+        id:String(t.id||uid()), text:String(t.text).slice(0,200), done:!!t.done,
+        priority: PRIO_LABEL[t.priority] ? t.priority : "orta",
+        category: String(t.category||"Diğer"),
+        time: /^\d{2}:\d{2}$/.test(t.time||"") ? t.time : "",
+        repeat: REPEAT_LABEL[t.repeat] ? t.repeat : "",
+        note: String(t.note||""), createdAt: t.createdAt || new Date().toISOString(),
+        doneAt: t.doneAt || null, spawned: t.spawned || null, spawnedOn: isDateKey(t.spawnedOn) ? t.spawnedOn : null,
+        pomos: Number(t.pomos)||0
+      }));
+    });
+    s.notes = obj(d.notes); s.moods = obj(d.moods); s.weekNotes = obj(d.weekNotes);
+    const focus = obj(d.focus); s.focus = {};
+    Object.keys(focus).forEach(k => { if(isDateKey(k)) s.focus[k] = { sessions:Number(focus[k].sessions)||0, minutes:Number(focus[k].minutes)||0 }; });
+    if(Array.isArray(d.events)){
+      s.events = d.events.filter(e => e && e.title && /^(\d{4}-)?\d{2}-\d{2}$/.test(String(e.date||""))).map(e => ({
+        id:String(e.id||uid()), title:String(e.title).slice(0,80), date:String(e.date), type:String(e.type||"Diğer"),
+        color: isHex(e.color) ? e.color : COLORS[0], recurring:!!e.recurring }));
+    }
+    s.plans = arr(d.plans).filter(p => p && String(p.title||"").trim()).map(p => ({
+      id:String(p.id||uid()), title:String(p.title).slice(0,120), desc:String(p.desc||""),
+      date: isDateKey(p.date) ? p.date : "", status: STATUSES.includes(p.status) ? p.status : "Planlandı",
+      steps: arr(p.steps).filter(x => x && String(x.text||"").trim()).map(x => ({ id:String(x.id||uid()), text:String(x.text).slice(0,120), done:!!x.done })),
+      createdAt: p.createdAt || new Date().toISOString()
+    }));
+    s.habits = arr(d.habits).filter(h => h && String(h.name||"").trim()).map(h => {
+      const log = {}; Object.keys(obj(h.log)).forEach(k => { if(isDateKey(k) && h.log[k]) log[k] = 1; });
+      return { id:String(h.id||uid()), name:String(h.name).slice(0,60), icon:String(h.icon||"⭐").slice(0,4), log, createdAt:h.createdAt||new Date().toISOString() };
+    });
+    const st = obj(d.settings);
+    s.settings = {
+      theme: ["auto","light","dark"].includes(st.theme) ? st.theme : "auto",
+      name: String(st.name||"").slice(0,30),
+      focusMin: clampInt(st.focusMin,1,120,25), breakMin: clampInt(st.breakMin,1,60,5), longBreakMin: clampInt(st.longBreakMin,1,90,15)
+    };
+    return s;
+  }
+  function clampInt(v,min,max,def){ const n=parseInt(v,10); return Number.isFinite(n) ? Math.min(max,Math.max(min,n)) : def; }
+
+  let state;
+  try{
+    let raw = localStorage.getItem(KEY), migrated = false;
+    if(!raw){ raw = localStorage.getItem(OLD_KEY); migrated = !!raw; }
+    state = raw ? normalize(JSON.parse(raw)) : blank();
+    if(migrated) setTimeout(()=>toast("Eski ajanda verilerin yeni sürüme taşındı ✨"),600);
+  }catch(e){ state = blank(); }
+
+  let selectedDay = todayKey();
+  let calCursor = selectedDay.slice(0,7)+"-01";
+  let weekCursor = mondayOf(selectedDay);
+  let selectedColor = COLORS[0];
+  let planFilter = "Tümü";
+  let currentView = "overview";
+  let editingEvent = null, editingPlan = null, editingTask = null;
+  let carryHidden = false, lastToday = todayKey();
+  let toastTimer;
+
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify(state)); }
+    catch(e){ toast("Kayıt yapılamadı: tarayıcı deposu dolu olabilir."); return; }
+    const n = new Date();
+    $("#savedNote").textContent = `Son kayıt: ${pad(n.getHours())}:${pad(n.getMinutes())}`;
+  }
+  function toast(msg, action){
+    const t = $("#toast");
+    t.innerHTML = `<span>${esc(msg)}</span>`;
+    if(action){
+      const b = document.createElement("button"); b.textContent = action.label;
+      b.onclick = () => { t.classList.remove("show"); action.run(); };
+      t.appendChild(b);
+    }
+    t.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove("show"), action ? 6000 : 2400);
+  }
+  function destructive(msg, fn){
+    const snap = JSON.stringify(state);
+    fn(); save(); renderAll();
+    toast(msg, { label:"Geri al", run:()=>{ state = normalize(JSON.parse(snap)); save(); applyTheme(); renderAll(); toast("Geri alındı"); } });
+  }
+
+  /* ================= Tarih & veri yardımcıları ================= */
+  function mondayOf(k){ const d=fromKey(k); const w=(d.getDay()+6)%7; d.setDate(d.getDate()-w); return toKey(d); }
+  function weekDays(k){ return Array.from({length:7},(_,i)=>addDays(k,i)); }
+  function fmtLong(k){ const d=fromKey(k); return `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}, ${DAYS_LONG[d.getDay()]}`; }
+  function fmtShort(k){ const d=fromKey(k); return `${d.getDate()} ${MONTHS[d.getMonth()].slice(0,3)}`; }
+  function daysBetween(a,b){ return Math.round((fromKey(b)-fromKey(a))/86400000); }
+  function countdownText(diff){ return diff===0?"Bugün":diff===1?"Yarın":diff+" gün"; }
+
+  // Not: "AA-GG" (varsayılan tatiller) ve "YYYY-AA-GG" (kullanıcı) biçimlerinin ikisi de desteklenir.
+  function occurrenceInYear(ev, year){
+    if(!ev.recurring) return ev.date;
+    const p = ev.date.split("-");
+    const m = Number(p.length===3 ? p[1] : p[0]);
+    const d = Number(p.length===3 ? p[2] : p[1]);
+    const last = new Date(year, m, 0).getDate();
+    return `${year}-${pad(m)}-${pad(Math.min(d,last))}`;
+  }
+  function baseDate(ev){ return ev.date.length===5 ? `${new Date().getFullYear()}-${ev.date}` : ev.date; }
+  function nextOccurrence(ev, from){
+    if(!ev.recurring) return ev.date >= from ? ev.date : null;
+    const y = Number(from.slice(0,4));
+    for(let i=0;i<3;i++){ const d=occurrenceInYear(ev,y+i); if(d>=from) return d; }
+    return null;
+  }
+  function planMarks(){ return state.plans.filter(p=>p.date && p.status!=="Tamamlandı"); }
+  function upcoming(limit){
+    const tk = todayKey();
+    const evs = state.events.map(ev=>({title:ev.title,type:ev.type,color:ev.color,date:nextOccurrence(ev,tk)}));
+    const pls = planMarks().map(p=>({title:"🎯 "+p.title,type:"Plan hedefi",color:"#E0A63F",date:p.date>=tk?p.date:null}));
+    return evs.concat(pls).filter(x=>x.date).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,limit);
+  }
+  function eventsOn(k){
+    const year = Number(k.slice(0,4));
+    const list = state.events.filter(ev=>occurrenceInYear(ev,year)===k).map(ev=>({title:ev.title,color:ev.color}));
+    state.plans.forEach(p=>{ if(p.date===k && p.status!=="Tamamlandı") list.push({title:"🎯 "+p.title,color:"#E0A63F"}); });
+    return list;
+  }
+  const tasksOn = k => state.tasks[k] || [];
+  function statsFor(k){ const l=tasksOn(k); return {total:l.length, done:l.filter(t=>t.done).length}; }
+  const focusOn = k => state.focus[k] || {sessions:0,minutes:0};
+  const habitsDoneOn = k => state.habits.filter(h=>h.log[k]).length;
+  function activityScore(k){ return statsFor(k).done + habitsDoneOn(k) + focusOn(k).sessions; }
+  const dayActive = k => activityScore(k) > 0;
+
+  function currentStreak(){
+    let k = todayKey(); if(!dayActive(k)) k = addDays(k,-1);
+    let n=0; while(dayActive(k) && n<4000){ n++; k=addDays(k,-1); } return n;
+  }
+  function bestStreak(){
+    const keys = [...Object.keys(state.tasks), ...Object.keys(state.focus), ...state.habits.flatMap(h=>Object.keys(h.log))].filter(isDateKey).sort();
+    if(!keys.length) return 0;
+    let k = keys[0], best=0, run=0; const end = todayKey(), cap = 366*20;
+    for(let i=0;i<cap && k<=end;i++){ if(dayActive(k)){ run++; best=Math.max(best,run); } else run=0; k=addDays(k,1); }
+    return best;
+  }
+  function habitStreak(h){
+    let k=todayKey(); if(!h.log[k]) k=addDays(k,-1);
+    let n=0; while(h.log[k] && n<4000){ n++; k=addDays(k,-1); } return n;
+  }
+  function habitRate(h,days){ let c=0; const t=todayKey(); for(let i=0;i<days;i++) if(h.log[addDays(t,-i)]) c++; return Math.round(c/days*100); }
+
+  /* ================= Tema ================= */
+  const mq = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
+  function applyTheme(){
+    const t = state.settings.theme;
+    const dark = t==="dark" || (t==="auto" && mq && mq.matches);
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    const meta = document.getElementById("themeColorMeta");
+    if(meta) meta.content = dark ? "#16120F" : "#FBF5EE";
+  }
+  if(mq && mq.addEventListener) mq.addEventListener("change", applyTheme);
+  function cycleTheme(){
+    const order=["auto","light","dark"]; const labels={auto:"Otomatik",light:"Açık",dark:"Koyu"};
+    state.settings.theme = order[(order.indexOf(state.settings.theme)+1)%3];
+    save(); applyTheme(); toast("Tema: "+labels[state.settings.theme]);
+  }
+  $("#themeBtn").onclick = cycleTheme;
+
+  /* ================= Gezinme ================= */
+  $("#nav").insertAdjacentHTML("beforeend", VIEWS.map((v,i)=>
+    `<button class="nav-btn" data-view="${v.id}"><span class="ico">${v.icon}</span><span>${v.title}</span><kbd>${i+1}</kbd></button>`).join(""));
+  function setView(name, noScroll){
+    const v = VIEWS.find(x=>x.id===name) || VIEWS[0];
+    currentView = v.id;
+    $$(".nav-btn").forEach(b=>{ const on=b.dataset.view===v.id; b.classList.toggle("active",on); if(on) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
+    $$(".view").forEach(x=>x.classList.remove("active"));
+    $("#view-"+v.id).classList.add("active");
+    $("#top-kicker").textContent = v.kicker; $("#top-title").textContent = v.head;
+    try{ history.replaceState(null,"","#"+v.id); }catch(e){}
+    if(!noScroll) window.scrollTo({top:0,behavior:"smooth"});
+  }
+  $$(".nav-btn").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
+  function gotoDay(k, view){
+    selectedDay = k; calCursor = k.slice(0,7)+"-01"; weekCursor = mondayOf(k);
+    renderAll(); if(view) setView(view);
+  }
+
+  /* ================= Görev mantığı ================= */
+  function nextDateFor(k, rep){
+    if(rep==="daily") return addDays(k,1);
+    if(rep==="weekly") return addDays(k,7);
+    let n = addDays(k,1); while([0,6].includes(fromKey(n).getDay())) n = addDays(n,1); return n;
+  }
+  function findTask(k,id){ return tasksOn(k).find(x=>x.id===id); }
+  function toggleTask(k,id){
+    const t = findTask(k,id); if(!t) return;
+    t.done = !t.done; t.doneAt = t.done ? new Date().toISOString() : null;
+    if(t.done && t.repeat && !t.spawned){
+      const nk = nextDateFor(k,t.repeat);
+      const c = {...t, id:uid(), done:false, doneAt:null, spawned:null, spawnedOn:null, pomos:0, createdAt:new Date().toISOString()};
+      (state.tasks[nk] = state.tasks[nk] || []).push(c);
+      t.spawned = c.id; t.spawnedOn = nk;
+      toast(`Tekrarlayan görev ${fmtShort(nk)} tarihine eklendi 🔁`);
+    }else if(!t.done && t.spawned){
+      const arr = state.tasks[t.spawnedOn] || [];
+      const c = arr.find(x=>x.id===t.spawned);
+      if(!c){ t.spawned=null; t.spawnedOn=null; }
+      else if(!c.done){ state.tasks[t.spawnedOn] = arr.filter(x=>x!==c); t.spawned=null; t.spawnedOn=null; }
+    }else if(t.done){ toast("Harika, bir görev daha tamamlandı! 🎉"); }
+    save(); renderAll();
+  }
+  function deleteTask(k,id){
+    const t = findTask(k,id); if(!t) return;
+    destructive("Görev silindi", ()=>{ state.tasks[k] = state.tasks[k].filter(x=>x.id!==id); });
+  }
+  function postponeTask(k,id){
+    const t = findTask(k,id); if(!t) return;
+    const nk = addDays(k,1);
+    state.tasks[k] = state.tasks[k].filter(x=>x.id!==id);
+    (state.tasks[nk] = state.tasks[nk] || []).push(t);
+    save(); renderAll(); toast(`Yarına (${fmtShort(nk)}) ertelendi ⏭`);
+  }
+  function overdueTasks(){
+    const tk = todayKey(), out = [];
+    for(let i=1;i<=30;i++){ const k=addDays(tk,-i); tasksOn(k).forEach(t=>{ if(!t.done) out.push({k,t}); }); }
+    return out;
+  }
+  function carryOver(){
+    const tk = todayKey(), list = overdueTasks();
+    destructive(`${list.length} görev bugüne taşındı`, ()=>{
+      list.forEach(({k,t})=>{ state.tasks[k] = state.tasks[k].filter(x=>x!==t); (state.tasks[tk] = state.tasks[tk] || []).push(t); });
+    });
+  }
+
+  /* Hızlı ekleme ayrıştırıcı:  #kategori  !öncelik  14:30  @yarın / @cuma  *günlük */
+  function parseQuick(raw){
+    const out = { text:"", priority:null, category:null, time:null, date:null, repeat:null };
+    let s = " " + raw + " ";
+    s = s.replace(/(\s)!(yüksek|yuksek|orta|düşük|dusuk|1|2|3)(?=\s)/gi,(m,p,v)=>{
+      v=v.toLowerCase(); out.priority = (v==="yüksek"||v==="yuksek"||v==="1")?"yuksek":(v==="orta"||v==="2")?"orta":"dusuk"; return p; });
+    s = s.replace(/(\s)#(\S+)(?=\s)/g,(m,p,v)=>{
+      const c = CATS.find(c=>norm(c).startsWith(norm(v))); if(!c) return m; out.category=c; return p; });
+    s = s.replace(/(\s)(\d{1,2})[:.](\d{2})(?=\s)/g,(m,p,h,mi)=>{
+      if(+h>23||+mi>59) return m; out.time=`${pad(h)}:${mi}`; return p; });
+    s = s.replace(/(\s)@(\S+)(?=\s)/g,(m,p,v)=>{
+      const n = norm(v), tk = todayKey();
+      if(n==="bugun"){ out.date=tk; return p; }
+      if(n==="yarin"){ out.date=addDays(tk,1); return p; }
+      if(n==="obur"||n==="ertesi"){ out.date=addDays(tk,2); return p; }
+      const di = DAYS_LONG.findIndex(d=>norm(d)===n);
+      if(di>=0){ let diff=(di-new Date().getDay()+7)%7; if(diff===0) diff=7; out.date=addDays(tk,diff); return p; }
+      return m; });
+    s = s.replace(/(\s)\*(günlük|gunluk|haftalık|haftalik|haftaiçi|haftaici)(?=\s)/gi,(m,p,v)=>{
+      const n=norm(v); out.repeat = n.startsWith("gun")?"daily":n.startsWith("haftai")?"weekdays":"weekly"; return p; });
+    out.text = s.replace(/\s+/g," ").trim();
+    return out;
+  }
+  function renderQuickHint(){
+    const raw = $("#taskInput").value;
+    const el = $("#quickHint");
+    if(!raw.trim()){ el.innerHTML = `İpucu: <code>#iş</code> <code>!yüksek</code> <code>14:30</code> <code>@yarın</code> <code>*günlük</code> yazarak hızlıca ekle.`; return; }
+    const q = parseQuick(raw), tags=[];
+    if(q.category) tags.push(q.category);
+    if(q.priority) tags.push(PRIO_LABEL[q.priority]+" öncelik");
+    if(q.time) tags.push("🕐 "+q.time);
+    if(q.date) tags.push("📅 "+fmtShort(q.date));
+    if(q.repeat) tags.push("🔁 "+REPEAT_LABEL[q.repeat]);
+    el.innerHTML = tags.length ? "Algılandı: "+tags.map(t=>`<span class="tag">${esc(t)}</span>`).join("") : "";
+  }
+
+  /* ================= Görünüm: Görev öğesi ================= */
+  function taskBadges(t,k){
+    const late = k===todayKey() && !t.done && t.time && t.time < (pad(new Date().getHours())+":"+pad(new Date().getMinutes()));
+    return `<span class="badge ${esc(t.priority)}">${PRIO_LABEL[t.priority]||"Orta"}</span>
+      <span class="badge cat" style="--c:${CAT_COLORS[t.category]||"#E0A63F"}">${esc(t.category||"Diğer")}</span>
+      ${t.time?`<span class="badge ${late?"late":""}">🕐 ${esc(t.time)}${late?" · geçti":""}</span>`:""}
+      ${t.repeat?`<span class="badge">🔁 ${REPEAT_LABEL[t.repeat]}</span>`:""}
+      ${t.pomos?`<span class="badge">🍅 ×${t.pomos}</span>`:""}
+      ${t.note?`<span class="badge" title="${esc(t.note)}">📝</span>`:""}`;
+  }
+  function sortedTasks(k){
+    let list = tasksOn(k).slice();
+    const mode = $("#taskSort").value;
+    if(mode==="time") list.sort((a,b)=>(a.time||"99:99").localeCompare(b.time||"99:99") || Number(a.done)-Number(b.done));
+    else if(mode==="priority") list.sort((a,b)=>Number(a.done)-Number(b.done) || PRIO_ORDER[a.priority]-PRIO_ORDER[b.priority]);
+    if($("#hideDone").checked) list = list.filter(t=>!t.done);
+    return list;
+  }
+
+  /* ================= Render: Genel bakış ================= */
+  function barsHtml(items){
+    return items.map(i=>`<div class="bar-col ${i.today?"today":""}" title="${esc(i.title)}">
+      <span class="bar-num">${i.num||""}</span>
+      <div class="bar-track"><div class="bar-fill" style="height:${i.pct}%"></div></div>
+      <span class="bar-day">${esc(i.label)}</span></div>`).join("");
+  }
+  function dayBarItems(days){
+    return days.map(k=>{ const st=statsFor(k); const d=fromKey(k);
+      return {label:DAYS_SHORT[(d.getDay()+6)%7], num:st.done, pct: st.total?Math.max(6,Math.round(st.done/st.total*100)):0,
+        today:k===todayKey(), title:`${fmtLong(k)} · ${st.done}/${st.total}`}; });
+  }
+  function habitChips(k){
+    if(!state.habits.length) return `<div class="empty" style="padding:14px">Henüz alışkanlık yok.<br><button class="btn ghost small" data-go="habits" style="margin-top:8px">İlk alışkanlığını ekle</button></div>`;
+    return state.habits.map(h=>`<button class="hchip ${h.log[k]?"on":""}" data-act="habit" data-id="${esc(h.id)}" data-date="${k}" aria-pressed="${!!h.log[k]}">
+      <em>${esc(h.icon)}</em><span>${esc(h.name)}</span><small>${h.log[k]?"✓ Tamam":"🔥 "+habitStreak(h)}</small></button>`).join("");
+  }
+  function renderOverview(){
+    const tk = todayKey(), {total,done} = statsFor(tk), pct = total?Math.round(done/total*100):0;
+    const hr = new Date().getHours();
+    const greet = hr<5?"İyi geceler":hr<12?"Günaydın":hr<18?"İyi günler":"İyi akşamlar";
+    const name = state.settings.name ? `, ${esc(state.settings.name)}` : "";
+    const pending = total-done, f = focusOn(tk), streak = currentStreak();
+    const sub = !total ? "Bugün için henüz görev yok. Güne küçük bir hedefle başlamaya ne dersin?"
+      : pending===0 ? `Bugünkü ${total} görevin de tamam. Muhteşem iş çıkardın! 🏆`
+      : `Bugün ${total} görevin var; ${done} tanesi tamam, ${pending} tane kaldı.`;
+    $("#hero").innerHTML = `
+      <div class="ring" style="--size:120px;--p:${pct}%"><span>${pct}%<small>bugün</small></span></div>
+      <div class="hero-main">
+        <p class="kicker">${fmtLong(tk)}</p>
+        <h2>${greet}${name} 👋</h2>
+        <p class="hero-sub">${sub}</p>
+        <div class="hero-actions">
+          <button class="btn" data-go="daily" data-focus="taskInput">＋ Görev ekle</button>
+          <button class="btn ghost" data-go="focus">🍅 Odaklan</button>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div><b>🔥 ${streak}</b><span>Gün serisi</span></div>
+        <div><b>${f.minutes} dk</b><span>Bugünkü odak</span></div>
+        <div><b>${habitsDoneOn(tk)}/${state.habits.length}</b><span>Alışkanlık</span></div>
+        <div><b>${pending}</b><span>Bekleyen görev</span></div>
+      </div>`;
+    const list = tasksOn(tk).filter(t=>!t.done).sort((a,b)=>(a.time||"99:99").localeCompare(b.time||"99:99") || PRIO_ORDER[a.priority]-PRIO_ORDER[b.priority]).slice(0,6);
+    $("#ovTasks").innerHTML = list.length ? list.map(t=>`
+      <li class="task"><button class="check" data-act="ov-toggle" data-id="${esc(t.id)}" aria-label="Tamamla"></button>
+        <div class="task-body"><div class="task-text">${esc(t.text)}</div><div class="task-meta">${taskBadges(t,tk)}</div></div></li>`).join("")
+      : `<div class="empty"><span class="big">${total?"🎉":"🌱"}</span>${total?"Bekleyen görev kalmadı!":"Bugüne görev ekleyerek başla."}</div>`;
+    $("#ovChart").innerHTML = barsHtml(dayBarItems(Array.from({length:7},(_,i)=>addDays(tk,i-6))));
+    $("#ovHabits").innerHTML = habitChips(tk);
+    $("#ovUpcoming").innerHTML = upcomingHtml(5);
+  }
+  function upcomingHtml(n){
+    const tk=todayKey();
+    return upcoming(n).map(x=>{
+      const diff = daysBetween(tk,x.date);
+      return `<li><span class="up-dot" style="background:${esc(x.color)}"></span>
+        <span class="up-name">${esc(x.title)}<small>${esc(x.type)} · ${fmtShort(x.date)}</small></span>
+        <span class="countdown ${diff===0?"today":""}">${countdownText(diff)}</span></li>`;
+    }).join("") || `<div class="empty">Kayıtlı önemli gün yok.</div>`;
+  }
+
+  /* ================= Render: Günlük ================= */
+  function renderDaily(){
+    const k = selectedDay;
+    $("#dailyDate").value = k; $("#dailyDayName").textContent = fmtLong(k);
+    const {total,done} = statsFor(k), rate = total?Math.round(done/total*100):0;
+    $("#dailyStats").innerHTML = `
+      <div class="stat"><b>${total}</b><span>Planlanan görev</span></div>
+      <div class="stat"><b>${done}</b><span>Tamamlanan</span></div>
+      <div class="stat"><b>${rate}%</b><span>Başarı oranı</span></div>
+      <div class="stat"><b>${state.moods[k]?MOODS[state.moods[k]-1][0]:"—"}</b><span>Ruh hali</span></div>`;
+    $("#dailyTaskHint").textContent = total ? `${done}/${total} tamamlandı` : "Henüz görev yok";
+
+    const od = k===todayKey() && !carryHidden ? overdueTasks() : [];
+    $("#carryBanner").innerHTML = od.length ? `<div class="banner"><span>⏳ Geçmiş günlerden ${od.length} tamamlanmamış görev var.</span>
+      <span style="display:flex;gap:6px"><button class="btn small" data-act="carry">Bugüne taşı</button><button class="btn ghost small" data-act="carry-hide">Gizle</button></span></div>` : "";
+
+    const list = sortedTasks(k), drag = $("#taskSort").value==="manual" && !$("#hideDone").checked;
+    $("#taskList").innerHTML = list.length ? list.map(t=>`
+      <li class="task ${t.done?"done":""}" data-id="${esc(t.id)}" ${drag?'draggable="true"':""}>
+        <button class="check" data-act="toggle-task" data-id="${esc(t.id)}" aria-pressed="${t.done}" aria-label="Tamamlandı olarak işaretle">${t.done?"✓":""}</button>
+        <div class="task-body"><div class="task-text">${esc(t.text)}</div><div class="task-meta">${taskBadges(t,k)}</div></div>
+        <div class="task-actions">
+          <button class="act" data-act="edit-task" data-id="${esc(t.id)}" title="Düzenle" aria-label="Düzenle">✎</button>
+          ${t.done?"":`<button class="act" data-act="postpone-task" data-id="${esc(t.id)}" title="Yarına ertele" aria-label="Yarına ertele">⏭</button>`}
+          <button class="del" data-act="del-task" data-id="${esc(t.id)}" title="Sil" aria-label="Sil">✕</button>
+        </div></li>`).join("")
+      : `<div class="empty"><span class="big">🌱</span>${total?"Tüm görevler gizlendi.":"Bu güne henüz bir görev eklenmedi.<br>Yukarıdan ilk görevini ekleyerek başla."}</div>`;
+
+    $("#dailyNote").value = state.notes[k] || "";
+    $("#moodRow").innerHTML = MOODS.map((m,i)=>`
+      <button class="mood ${state.moods[k]===i+1?"selected":""}" data-act="mood" data-value="${i+1}" title="${m[1]}">
+        <span>${m[0]}</span><small>${m[1]}</small></button>`).join("");
+    $("#dailyHabits").innerHTML = habitChips(k);
+    $("#upcomingList").innerHTML = upcomingHtml(4);
+  }
+
+  /* ================= Render: Takvim ================= */
+  function renderCalendar(){
+    const [y,m] = calCursor.split("-").map(Number);
+    $("#monthTitle").textContent = `${MONTHS[m-1]} ${y}`;
+    const offset = (new Date(y,m-1,1).getDay()+6)%7, start = addDays(calCursor,-offset), tk = todayKey();
+    let html = "";
+    for(let i=0;i<42;i++){
+      const key = addDays(start,i), d = fromKey(key), s = statsFor(key), evs = eventsOn(key);
+      html += `<button class="day ${d.getMonth()+1!==m?"other":""} ${key===tk?"today":""} ${key===selectedDay?"selected":""}" data-date="${key}" title="${fmtLong(key)}">
+        <span class="day-num">${d.getDate()}</span>
+        <span class="dots">${s.done?`<i class="dot"></i>`:""}${s.total-s.done?`<i class="dot pending"></i>`:""}</span>
+        ${evs.slice(0,2).map(ev=>`<span class="ev-chip" style="background:${esc(ev.color)}22;color:${esc(ev.color)}">${esc(ev.title)}</span>`).join("")}
+        ${evs.length>2?`<span class="ev-chip" style="color:var(--muted)">+${evs.length-2}</span>`:""}</button>`;
+    }
+    $("#calGrid").innerHTML = html;
+    const sorted = state.events.map(ev=>({ev,next:nextOccurrence(ev,tk)})).sort((a,b)=>(a.next||"9999").localeCompare(b.next||"9999"));
+    $("#eventCount").textContent = sorted.length+" kayıt";
+    $("#eventList").innerHTML = sorted.length ? sorted.map(({ev,next})=>{
+      const diff = next?daysBetween(tk,next):null;
+      return `<div class="event-item"><span class="up-dot" style="background:${esc(ev.color)}"></span>
+        <div class="ev-line"><strong>${esc(ev.title)}</strong><small>${esc(ev.type)} · ${ev.recurring?"Her yıl · ":""}${diff===null?"Geçmiş tarih":diff===0?"Bugün":diff+" gün kaldı"}</small></div>
+        <button class="act" data-act="edit-event" data-id="${esc(ev.id)}" title="Düzenle" aria-label="Düzenle">✎</button>
+        <button class="del" data-act="del-event" data-id="${esc(ev.id)}" title="Sil" aria-label="Sil">✕</button></div>`;
+    }).join("") : `<div class="empty">Henüz önemli gün eklenmedi.</div>`;
+  }
+  function renderColors(){
+    $("#colorRow").innerHTML = COLORS.map(c=>`<button type="button" class="swatch ${c===selectedColor?"sel":""}" style="background:${c}" data-color="${c}" title="Renk seç" aria-label="Renk ${c}"></button>`).join("");
+  }
+  function resetEventForm(){
+    editingEvent=null; $("#eventForm").reset(); selectedColor=COLORS[0]; renderColors();
+    $("#eventFormTitle").textContent="🎉 Önemli Gün Ekle"; $("#evSubmit").textContent="Takvime ekle"; $("#evCancel").hidden=true;
+  }
+
+  /* ================= Render: Alışkanlıklar ================= */
+  function renderHabits(){
+    const tk = todayKey(), days = Array.from({length:7},(_,i)=>addDays(tk,i-6));
+    const suggestions = [["💧","Su iç"],["📖","Kitap oku"],["🏃","Spor yap"],["🧘","Meditasyon"],["😴","Erken yat"]];
+    $("#habitSuggest").innerHTML = state.habits.length ? "" :
+      `<div class="hint" style="margin-bottom:8px">Hızlı başla:</div><div class="chips">${suggestions.map(s=>`<button type="button" class="chip" data-act="habit-suggest" data-icon="${s[0]}" data-name="${s[1]}">${s[0]} ${s[1]}</button>`).join("")}</div>`;
+    if(!state.habits.length){ $("#habitTable").innerHTML = `<div class="empty"><span class="big">🌿</span>Henüz alışkanlık eklemedin.<br>Küçük ve ölçülebilir bir alışkanlıkla başla.</div>`; return; }
+    $("#habitTable").innerHTML = `<div class="habit-head"><span>Alışkanlık</span>${days.map(k=>`<span>${DAYS_SHORT[(fromKey(k).getDay()+6)%7]}</span>`).join("")}<span class="hh-rate">30 gün</span><span></span></div>` +
+      state.habits.map(h=>`<div class="habit-row">
+        <div class="habit-name"><em>${esc(h.icon)}</em><div>${esc(h.name)}<small>🔥 ${habitStreak(h)} gün seri</small></div></div>
+        ${days.map(k=>`<button class="hcell ${h.log[k]?"on":""} ${k===tk?"today":""}" data-act="habit" data-id="${esc(h.id)}" data-date="${k}" title="${fmtLong(k)}" aria-pressed="${!!h.log[k]}">${h.log[k]?"✓":""}</button>`).join("")}
+        <div class="streak hr-rate">%${habitRate(h,30)}</div>
+        <button class="del" data-act="del-habit" data-id="${esc(h.id)}" title="Sil" aria-label="Sil">✕</button></div>`).join("");
+  }
+
+  /* ================= Odak zamanlayıcı ================= */
+  const timer = { mode:"focus", remaining:state.settings.focusMin*60, running:false, endAt:0, iv:null, taskId:"", cycle:0 };
+  const modeSecs = m => (m==="focus"?state.settings.focusMin:m==="short"?state.settings.breakMin:state.settings.longBreakMin)*60;
+  const MODE_LABEL = { focus:"Odak", short:"Kısa mola", long:"Uzun mola" };
+  const BASE_TITLE = document.title;
+  const fmtTime = s => `${pad(Math.floor(s/60))}:${pad(s%60)}`;
+  function updateTimerUI(){
+    const total = modeSecs(timer.mode);
+    $("#focusRing").style.setProperty("--p", (100-Math.round(timer.remaining/total*100))+"%");
+    $("#focusTime").textContent = fmtTime(timer.remaining);
+    $("#focusState").textContent = timer.running ? MODE_LABEL[timer.mode]+" sürüyor" : (timer.remaining<total ? "Duraklatıldı" : "Hazır");
+    $("#focusToggle").textContent = timer.running ? "⏸ Duraklat" : "▶ Başlat";
+    $$("#focusModes button").forEach(b=>b.classList.toggle("active",b.dataset.mode===timer.mode));
+    const show = timer.running || timer.remaining<total;
+    $("#miniTimer").classList.toggle("show", show);
+    $("#miniTime").textContent = fmtTime(timer.remaining);
+    $("#miniLabel").textContent = MODE_LABEL[timer.mode] + (timer.running?"":" · duraklatıldı");
+    document.title = timer.running ? `${fmtTime(timer.remaining)} · ${MODE_LABEL[timer.mode]}` : BASE_TITLE;
+  }
+  function startTimer(){
+    if(timer.running) return;
+    timer.endAt = Date.now()+timer.remaining*1000; timer.running = true;
+    timer.iv = setInterval(tick,250); updateTimerUI();
+  }
+  function pauseTimer(){
+    if(!timer.running) return;
+    timer.remaining = Math.max(0,Math.round((timer.endAt-Date.now())/1000));
+    timer.running = false; clearInterval(timer.iv); updateTimerUI();
+  }
+  function setMode(m){
+    pauseTimer(); timer.mode = m; timer.remaining = modeSecs(m); updateTimerUI();
+  }
+  function tick(){
+    const rem = Math.ceil((timer.endAt-Date.now())/1000);
+    timer.remaining = Math.max(0,rem);
+    if(rem<=0) finishTimer(); else updateTimerUI();
+  }
+  function beep(){
+    try{
+      const ctx = new (window.AudioContext||window.webkitAudioContext)();
+      [0,.22,.44].forEach((t,i)=>{ const o=ctx.createOscillator(), g=ctx.createGain();
+        o.frequency.value=[660,880,1040][i]; o.connect(g); g.connect(ctx.destination);
+        g.gain.setValueAtTime(.0001,ctx.currentTime+t); g.gain.exponentialRampToValueAtTime(.25,ctx.currentTime+t+.02);
+        g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+t+.2); o.start(ctx.currentTime+t); o.stop(ctx.currentTime+t+.22); });
+    }catch(e){}
+  }
+  function finishTimer(){
+    clearInterval(timer.iv); timer.running = false;
+    let next;
+    if(timer.mode==="focus"){
+      const tk = todayKey(), f = state.focus[tk] || (state.focus[tk]={sessions:0,minutes:0});
+      f.sessions++; f.minutes += state.settings.focusMin; timer.cycle++;
+      const t = timer.taskId && findTask(tk,timer.taskId); if(t) t.pomos = (t.pomos||0)+1;
+      next = timer.cycle%4===0 ? "long" : "short";
+      toast("Odak turu tamam! Mola zamanı ☕");
+    }else{ next = "focus"; toast("Mola bitti, yeni tura hazır mısın? 💪"); }
+    save(); beep();
+    timer.mode = next; timer.remaining = modeSecs(next);
+    renderAll(); updateTimerUI();
+  }
+  function renderFocus(){
+    const tk = todayKey(), f = focusOn(tk);
+    const days = Array.from({length:7},(_,i)=>addDays(tk,i-6));
+    const weekMin = days.reduce((a,k)=>a+focusOn(k).minutes,0);
+    const total = Object.values(state.focus).reduce((a,x)=>a+x.sessions,0);
+    $("#focusStats").innerHTML = `
+      <div class="stat"><b>${f.sessions}</b><span>Bugünkü tur</span></div>
+      <div class="stat"><b>${f.minutes}</b><span>Bugünkü dakika</span></div>
+      <div class="stat"><b>${weekMin}</b><span>7 gün (dk)</span></div>
+      <div class="stat"><b>${total}</b><span>Toplam tur</span></div>`;
+    const max = Math.max(1,...days.map(k=>focusOn(k).minutes));
+    $("#focusChart").innerHTML = barsHtml(days.map(k=>({label:DAYS_SHORT[(fromKey(k).getDay()+6)%7],num:focusOn(k).minutes,
+      pct:focusOn(k).minutes?Math.max(6,Math.round(focusOn(k).minutes/max*100)):0,today:k===tk,title:`${fmtLong(k)} · ${focusOn(k).minutes} dk`})));
+    const open = tasksOn(tk).filter(t=>!t.done);
+    if(timer.taskId && !open.some(t=>t.id===timer.taskId)) timer.taskId="";
+    $("#focusTask").innerHTML = `<option value="">— Serbest odak —</option>` + open.map(t=>`<option value="${esc(t.id)}" ${t.id===timer.taskId?"selected":""}>${esc(t.text)}</option>`).join("");
+    updateTimerUI();
+  }
+
+  /* ================= Render: Analiz ================= */
+  function renderWeekly(){
+    const days = weekDays(weekCursor), sunday = days[6];
+    $("#weekRange").textContent = `${fmtShort(days[0])} – ${fmtShort(sunday)} ${sunday.slice(0,4)}`;
+    let total=0, done=0, active=0, moodSum=0, moodCount=0, focusMin=0;
+    const dist = {};
+    days.forEach(k=>{
+      const st = statsFor(k); total+=st.total; done+=st.done; if(st.done>0) active++;
+      focusMin += focusOn(k).minutes;
+      if(state.moods[k]){ moodSum+=state.moods[k]; moodCount++; }
+      tasksOn(k).forEach(t=>{ const c=t.category||"Diğer"; dist[c]=(dist[c]||0)+1; });
+    });
+    const rate = total?Math.round(done/total*100):0;
+    $("#weekStats").innerHTML = `
+      <div class="stat"><b>${done}</b><span>Tamamlanan görev</span></div>
+      <div class="stat"><b>${total}</b><span>Toplam görev</span></div>
+      <div class="stat"><b>${rate}%</b><span>Haftalık verim</span></div>
+      <div class="stat"><b>${active}/7</b><span>Üretken gün</span></div>`;
+    const prevDone = weekDays(addDays(weekCursor,-7)).reduce((a,k)=>a+statsFor(k).done,0), diff = done-prevDone;
+    const delta = $("#weekDelta");
+    delta.textContent = prevDone===0 ? (done?`+${done} yeni tamamlama`:"İlk haftan") : `${diff>=0?"↑":"↓"} ${Math.abs(diff)} görev (geçen haftaya göre)`;
+    delta.classList.toggle("down",diff<0);
+    $("#weekChart").innerHTML = barsHtml(dayBarItems(days));
+    const max = Math.max(1,...Object.values(dist));
+    $("#weekDist").innerHTML = Object.keys(dist).length ? Object.entries(dist).sort((a,b)=>b[1]-a[1]).map(([name,val])=>
+      `<div class="dist-row"><span class="dist-name">${esc(name)}</span><div class="dist-track"><div class="dist-fill" style="width:${val/max*100}%;background:${CAT_COLORS[name]||"var(--gold)"}"></div></div><b>${val}</b></div>`).join("")
+      : `<div class="hint">Bu hafta kategori verisi yok.</div>`;
+    $("#weekMoods").innerHTML = days.map((k,i)=>`<div class="mood-cell"><span>${state.moods[k]?MOODS[state.moods[k]-1][0]:"·"}</span><small>${DAYS_SHORT[i]}</small></div>`).join("");
+    $("#weekReflection").value = state.weekNotes[weekCursor] || "";
+    const best = days.map(k=>({k,s:statsFor(k)})).sort((a,b)=>b.s.done-a.s.done)[0];
+    const avg = moodCount ? (moodSum/moodCount).toFixed(1) : null;
+    $("#weekHighlights").innerHTML = `<h2>✨ Haftadan Notlar</h2><div class="divider"></div>
+      <p style="font-size:12.5px;line-height:1.8;margin:0;color:var(--ink-2)">
+      ${done?`En verimli günün <strong>${DAYS_LONG[fromKey(best.k).getDay()]}</strong> olmuş; o gün ${best.s.done} görev tamamlamışsın.`:"Bu hafta henüz tamamlanan görev yok — yeni bir haftaya başlamak için güzel bir fırsat."}<br>
+      ${avg?`Ortalama ruh hâlin <strong>${avg}/5</strong> seviyesinde.`:"Ruh halini kaydederek bu grafiği anlamlı hâle getirebilirsin."}<br>
+      ${focusMin?`Bu hafta <strong>${focusMin} dakika</strong> derin odak yaptın. 🍅<br>`:""}
+      ${total&&done>=total?"Haftadaki tüm görevleri tamamladın, harika! 🏆":"İstikrar, mükemmellikten daha değerlidir. Küçük adımlarla devam et."}</p>`;
+    renderLife();
+  }
+  function renderLife(){
+    const counts = [0,0,0,0,0,0,0], cats = {}; let totalDone = 0, focusTotal = 0;
+    Object.keys(state.tasks).forEach(k=>state.tasks[k].forEach(t=>{ if(t.done){ totalDone++; counts[(fromKey(k).getDay()+6)%7]++; cats[t.category]=(cats[t.category]||0)+1; } }));
+    Object.values(state.focus).forEach(f=>focusTotal+=f.minutes);
+    const bestDayIdx = counts.indexOf(Math.max(...counts)), favCat = Object.entries(cats).sort((a,b)=>b[1]-a[1])[0];
+    $("#lifeStats").innerHTML = `
+      <div class="stat"><b>${totalDone}</b><span>Toplam tamamlanan</span></div>
+      <div class="stat"><b>🔥 ${currentStreak()}</b><span>Güncel seri</span></div>
+      <div class="stat"><b>${bestStreak()}</b><span>En uzun seri</span></div>
+      <div class="stat"><b>${totalDone?DAYS_LONG[(bestDayIdx+1)%7]:"—"}</b><span>En verimli gün</span></div>
+      <div class="stat"><b>${(focusTotal/60).toFixed(1)} sa</b><span>Toplam odak${favCat?` · ${esc(favCat[0])}`:""}</span></div>`;
+    const tk = todayKey(), start = mondayOf(addDays(tk,-7*52)), cells = [];
+    for(let i=0;i<53*7;i++){
+      const k = addDays(start,i), fut = k>tk, sc = fut?0:activityScore(k);
+      const lv = sc===0?0:sc<=2?1:sc<=4?2:sc<=7?3:4;
+      cells.push(`<i class="${lv?"l"+lv:""} ${fut?"future":""} ${k===selectedDay?"sel":""}" data-date="${k}" title="${fmtLong(k)} · ${sc} aktivite"></i>`);
+    }
+    $("#heat").style.gridTemplateColumns = `repeat(53,1fr)`;
+    $("#heat").innerHTML = cells.join("");
+    let prev=-1, labels="";
+    for(let w=0;w<53;w++){ const d=fromKey(addDays(start,w*7)); const m=d.getMonth(); labels += `<span>${m!==prev?MONTHS[m].slice(0,3):""}</span>`; prev=m; }
+    $("#heatMonths").style.gridTemplateColumns = `repeat(53,1fr)`;
+    $("#heatMonths").innerHTML = labels;
+  }
+
+  /* ================= Render: Planlar ================= */
+  function planProgress(p){
+    if(p.steps.length){ const d=p.steps.filter(s=>s.done).length; return {done:d,total:p.steps.length,pct:Math.round(d/p.steps.length*100)}; }
+    return {done:0,total:0,pct:p.status==="Tamamlandı"?100:0};
+  }
+  function syncPlanStatus(p){
+    if(!p.steps.length) return;
+    const d = p.steps.filter(s=>s.done).length;
+    if(d===p.steps.length) p.status="Tamamlandı";
+    else if(d>0 && p.status!=="Devam ediyor") p.status="Devam ediyor";
+    else if(d===0 && p.status==="Tamamlandı") p.status="Devam ediyor";
+  }
+  function renderPlans(){
+    const all = state.plans, done = all.filter(p=>p.status==="Tamamlandı").length, pct = all.length?Math.round(done/all.length*100):0;
+    const ring = $("#planRing"); ring.style.setProperty("--p",pct+"%"); ring.querySelector("span").textContent = pct+"%";
+    const tk = todayKey(), late = all.filter(p=>p.date && p.date<tk && p.status!=="Tamamlandı").length;
+    $("#planProgressText").textContent = all.length ? `${all.length} plandan ${done} tanesi tamamlandı.${late?` ⚠️ ${late} planın tarihi geçmiş.`:" Devam et! 🌱"}` : "Henüz plan eklenmedi. İlk hedefini belirle.";
+    const shown = all.filter(p=>planFilter==="Tümü"||p.status===planFilter);
+    $("#planCount").textContent = `${shown.length} plan gösteriliyor`;
+    $("#planGrid").innerHTML = shown.length ? shown.map(p=>{
+      const pr = planProgress(p), diff = p.date?daysBetween(tk,p.date):null, isLate = diff!==null && diff<0 && p.status!=="Tamamlandı";
+      return `<div class="plan" data-status="${esc(p.status)}">
+        <div class="plan-head"><h3>${esc(p.title)}</h3><span style="display:flex"><button class="act" data-act="edit-plan" data-id="${esc(p.id)}" title="Düzenle" aria-label="Düzenle">✎</button><button class="del" data-act="del-plan" data-id="${esc(p.id)}" title="Sil" aria-label="Sil">✕</button></span></div>
+        ${p.desc?`<div class="plan-desc">${esc(p.desc)}</div>`:""}
+        ${p.steps.length?`<div class="pbar"><i style="width:${pr.pct}%"></i></div><div class="pbar-label"><span>${pr.done}/${pr.total} adım</span><span>%${pr.pct}</span></div>`:""}
+        <ul class="steps">${p.steps.map(s=>`<li class="step ${s.done?"done":""}"><button class="check ${s.done?"on":""}" data-act="toggle-step" data-id="${esc(p.id)}" data-step="${esc(s.id)}" aria-label="Adımı işaretle">${s.done?"✓":""}</button><span>${esc(s.text)}</span><button class="del" data-act="del-step" data-id="${esc(p.id)}" data-step="${esc(s.id)}" aria-label="Adımı sil">✕</button></li>`).join("")}</ul>
+        <form class="step-add" data-act="add-step" data-id="${esc(p.id)}"><input type="text" placeholder="＋ Adım ekle (Enter)" maxlength="120" aria-label="Adım ekle"></form>
+        <div class="plan-foot">
+          <select data-act="plan-status" data-id="${esc(p.id)}" title="Durum" aria-label="Durum">${STATUSES.map(s=>`<option ${s===p.status?"selected":""}>${s}</option>`).join("")}</select>
+          ${p.date?`<span class="plan-date ${isLate?"late":""}">🎯 ${fmtShort(p.date)}${diff===null||p.status==="Tamamlandı"?"":isLate?` · ${-diff} gün gecikti`:diff===0?" · bugün":` · ${diff} gün`}</span>`:""}
+        </div></div>`;
+    }).join("") : `<div class="empty" style="grid-column:1/-1"><span class="big">🗺️</span>Bu filtrede plan bulunmuyor.</div>`;
+  }
+  function resetPlanForm(){
+    editingPlan=null; $("#planForm").reset(); $("#planFormTitle").textContent="🎯 Yeni Plan Ekle"; $("#planSubmit").textContent="Planı kaydet"; $("#planCancel").hidden=true;
+  }
+
+  function renderAll(){
+    $("#top-date").textContent = fmtLong(todayKey());
+    renderOverview(); renderDaily(); renderCalendar(); renderHabits(); renderFocus(); renderWeekly(); renderPlans();
+  }
+
+  /* ================= Olaylar ================= */
+  // Genel (delegasyon)
+  document.addEventListener("click", e=>{
+    const go = e.target.closest("[data-go]");
+    if(go){ setView(go.dataset.go); if(go.dataset.focus){ setTimeout(()=>{ const el=document.getElementById(go.dataset.focus); if(el) el.focus(); },50); } return; }
+    const a = e.target.closest("[data-act]"); if(!a) return;
+    const act = a.dataset.act;
+    if(act==="habit"){ const h=state.habits.find(x=>x.id===a.dataset.id); if(!h) return;
+      if(h.log[a.dataset.date]) delete h.log[a.dataset.date]; else { h.log[a.dataset.date]=1; if(a.dataset.date===todayKey()) toast(`${h.icon} ${h.name} — tamam! 🔥 ${habitStreak(h)} gün`); }
+      save(); renderAll(); }
+    else if(act==="ov-toggle") toggleTask(todayKey(),a.dataset.id);
+    else if(act==="del-habit"){ const h=state.habits.find(x=>x.id===a.dataset.id); if(!h) return; destructive("Alışkanlık silindi",()=>{ state.habits=state.habits.filter(x=>x.id!==h.id); }); }
+    else if(act==="habit-suggest"){ state.habits.push({id:uid(),name:a.dataset.name,icon:a.dataset.icon,log:{},createdAt:new Date().toISOString()}); save(); renderAll(); }
+  });
+  $("#miniTimer").onclick = ()=>setView("focus");
+
+  // Görev formu
+  $("#taskInput").addEventListener("input", renderQuickHint);
+  $("#taskForm").addEventListener("submit", e=>{
+    e.preventDefault();
+    const inp = $("#taskInput"), q = parseQuick(inp.value);
+    if(!q.text) return;
+    const day = q.date || selectedDay;
+    (state.tasks[day] = state.tasks[day] || []).push({
+      id:uid(), text:q.text, done:false, priority:q.priority||$("#taskPriority").value, category:q.category||$("#taskCategory").value,
+      time:q.time||$("#taskTime").value||"", repeat:q.repeat||$("#taskRepeat").value||"", note:"", createdAt:new Date().toISOString(), doneAt:null, spawned:null, spawnedOn:null, pomos:0 });
+    inp.value=""; $("#taskTime").value=""; $("#taskRepeat").value="";
+    save(); renderAll(); inp.focus(); renderQuickHint();
+    if(day!==selectedDay) toast(`Görev ${fmtLong(day)} gününe eklendi`);
+  });
+  $("#taskSort").onchange = renderDaily; $("#hideDone").onchange = renderDaily;
+  $("#taskList").addEventListener("click", e=>{
+    const b = e.target.closest("button[data-act]"); if(!b) return;
+    const id = b.dataset.id, act = b.dataset.act;
+    if(act==="toggle-task") toggleTask(selectedDay,id);
+    else if(act==="del-task") deleteTask(selectedDay,id);
+    else if(act==="postpone-task") postponeTask(selectedDay,id);
+    else if(act==="edit-task") openTaskDlg(selectedDay,id);
+  });
+  $("#taskList").addEventListener("dblclick", e=>{ const li=e.target.closest(".task"); if(li && !e.target.closest("button")) openTaskDlg(selectedDay,li.dataset.id); });
+  $("#carryBanner").addEventListener("click", e=>{
+    const b=e.target.closest("[data-act]"); if(!b) return;
+    if(b.dataset.act==="carry") carryOver(); else if(b.dataset.act==="carry-hide"){ carryHidden=true; renderDaily(); }
+  });
+  // Sürükle-bırak sıralama
+  let dragId = null;
+  const tl = $("#taskList");
+  tl.addEventListener("dragstart", e=>{ const li=e.target.closest(".task"); if(!li) return; dragId=li.dataset.id; li.classList.add("dragging"); e.dataTransfer.effectAllowed="move"; try{ e.dataTransfer.setData("text/plain",dragId); }catch(_){} });
+  tl.addEventListener("dragover", e=>{ if(dragId) e.preventDefault(); });
+  tl.addEventListener("dragend", ()=>{ dragId=null; renderDaily(); });
+  tl.addEventListener("drop", e=>{
+    e.preventDefault(); const li=e.target.closest(".task"); if(!li||!dragId||li.dataset.id===dragId) return;
+    const arr=state.tasks[selectedDay], from=arr.findIndex(x=>x.id===dragId), to=arr.findIndex(x=>x.id===li.dataset.id);
+    if(from<0||to<0) return; const [m]=arr.splice(from,1); arr.splice(to,0,m); dragId=null; save(); renderAll();
+  });
+
+  $("#dailyNote").addEventListener("input", e=>{ state.notes[selectedDay]=e.target.value; save(); });
+  $("#moodRow").addEventListener("click", e=>{
+    const b=e.target.closest("button[data-act=mood]"); if(!b) return;
+    const v=Number(b.dataset.value); if(state.moods[selectedDay]===v) delete state.moods[selectedDay]; else state.moods[selectedDay]=v;
+    save(); renderAll();
+  });
+  $("#prevDay").onclick = ()=>gotoDay(addDays(selectedDay,-1));
+  $("#nextDay").onclick = ()=>gotoDay(addDays(selectedDay,1));
+  $("#dailyDate").onchange = e=>{ if(isDateKey(e.target.value)) gotoDay(e.target.value); };
+  $("#todayBtn").onclick = ()=>gotoDay(todayKey());
+
+  // Görev düzenleme penceresi
+  function openTaskDlg(k,id){
+    const t=findTask(k,id); if(!t) return; editingTask={k,id};
+    $("#tdText").value=t.text; $("#tdDate").value=k; $("#tdTime").value=t.time; $("#tdPrio").value=t.priority;
+    $("#tdCat").value=CATS.includes(t.category)?t.category:"Diğer"; $("#tdRepeat").value=t.repeat; $("#tdNote").value=t.note;
+    $("#taskDlg").showModal();
+  }
+  $("#taskDlgForm").addEventListener("submit", e=>{
+    if(!e.submitter || e.submitter.value!=="save" || !editingTask) { editingTask=null; return; }
+    const {k,id}=editingTask, t=findTask(k,id); editingTask=null; if(!t) return;
+    t.text=$("#tdText").value.trim()||t.text; t.time=$("#tdTime").value; t.priority=$("#tdPrio").value;
+    t.category=$("#tdCat").value; t.repeat=$("#tdRepeat").value; t.note=$("#tdNote").value.trim();
+    const nk=$("#tdDate").value;
+    if(isDateKey(nk) && nk!==k){ state.tasks[k]=state.tasks[k].filter(x=>x!==t); (state.tasks[nk]=state.tasks[nk]||[]).push(t); }
+    save(); renderAll();
+  });
+
+  // Takvim
+  $("#colorRow").addEventListener("click", e=>{ const b=e.target.closest("[data-color]"); if(!b) return; selectedColor=b.dataset.color; renderColors(); });
+  $("#eventForm").addEventListener("submit", e=>{
+    e.preventDefault();
+    const title=$("#evTitle").value.trim(), date=$("#evDate").value; if(!title||!isDateKey(date)) return;
+    const data={title,date,type:$("#evType").value,color:selectedColor,recurring:$("#evRecurring").checked};
+    if(editingEvent){ const ev=state.events.find(x=>x.id===editingEvent); if(ev) Object.assign(ev,data); toast("Etkinlik güncellendi ✨"); }
+    else { state.events.push({id:uid(),...data}); toast("Önemli gün takvime eklendi 🎉"); }
+    resetEventForm(); save(); renderAll();
+  });
+  $("#evCancel").onclick = resetEventForm;
+  $("#eventList").addEventListener("click", e=>{
+    const b=e.target.closest("[data-act]"); if(!b) return;
+    const ev=state.events.find(x=>x.id===b.dataset.id); if(!ev) return;
+    if(b.dataset.act==="del-event"){ destructive("Etkinlik silindi",()=>{ state.events=state.events.filter(x=>x!==ev); if(editingEvent===ev.id) resetEventForm(); }); }
+    else if(b.dataset.act==="edit-event"){
+      editingEvent=ev.id; $("#evTitle").value=ev.title; $("#evDate").value=baseDate(ev); $("#evType").value=ev.type;
+      $("#evRecurring").checked=ev.recurring; selectedColor=ev.color; renderColors();
+      $("#eventFormTitle").textContent="✎ Etkinliği düzenle"; $("#evSubmit").textContent="Güncelle"; $("#evCancel").hidden=false;
+      $("#evTitle").focus();
+    }
+  });
+  $("#calGrid").addEventListener("click", e=>{ const b=e.target.closest("[data-date]"); if(b) gotoDay(b.dataset.date,"daily"); });
+  $("#prevMonth").onclick = ()=>{ const [y,m]=calCursor.split("-").map(Number); calCursor=toKey(new Date(y,m-2,1)).slice(0,7)+"-01"; renderCalendar(); };
+  $("#nextMonth").onclick = ()=>{ const [y,m]=calCursor.split("-").map(Number); calCursor=toKey(new Date(y,m,1)).slice(0,7)+"-01"; renderCalendar(); };
+  $("#thisMonth").onclick = ()=>{ calCursor=todayKey().slice(0,7)+"-01"; renderCalendar(); };
+
+  // Alışkanlık formu
+  $("#habitForm").addEventListener("submit", e=>{
+    e.preventDefault(); const name=$("#habitName").value.trim(); if(!name) return;
+    state.habits.push({id:uid(),name,icon:$("#habitIcon").value,log:{},createdAt:new Date().toISOString()});
+    $("#habitName").value=""; save(); renderAll(); toast("Alışkanlık eklendi 🌱");
+  });
+
+  // Odak
+  $("#focusToggle").onclick = ()=>timer.running?pauseTimer():startTimer();
+  $("#focusReset").onclick = ()=>setMode(timer.mode);
+  $("#focusSkip").onclick = ()=>{ const next = timer.mode==="focus"?"short":"focus"; setMode(next); };
+  $("#focusModes").addEventListener("click", e=>{ const b=e.target.closest("[data-mode]"); if(b) setMode(b.dataset.mode); });
+  $("#focusTask").onchange = e=>{ timer.taskId=e.target.value; };
+
+  // Haftalık
+  $("#weekReflection").addEventListener("input", e=>{ state.weekNotes[weekCursor]=e.target.value; save(); });
+  $("#prevWeek").onclick = ()=>{ weekCursor=addDays(weekCursor,-7); renderWeekly(); };
+  $("#nextWeek").onclick = ()=>{ weekCursor=addDays(weekCursor,7); renderWeekly(); };
+  $("#thisWeek").onclick = ()=>{ weekCursor=mondayOf(todayKey()); renderWeekly(); };
+  $("#heat").addEventListener("click", e=>{ const c=e.target.closest("[data-date]"); if(c && c.dataset.date<=todayKey()) gotoDay(c.dataset.date,"daily"); });
+
+  // Planlar
+  $("#planForm").addEventListener("submit", e=>{
+    e.preventDefault();
+    const title=$("#planTitle").value.trim(); if(!title) return;
+    const lines=$("#planSteps").value.split("\n").map(s=>s.trim()).filter(Boolean);
+    const data={title,desc:$("#planDesc").value.trim(),date:$("#planDate").value,status:$("#planStatus").value};
+    if(editingPlan){
+      const p=state.plans.find(x=>x.id===editingPlan);
+      if(p){ const old=p.steps; Object.assign(p,data);
+        p.steps=lines.map(t=>{ const o=old.find(s=>s.text===t); return o?o:{id:uid(),text:t,done:false}; }); syncPlanStatus(p); }
+      toast("Plan güncellendi ✨");
+    }else{
+      const p={id:uid(),...data,steps:lines.map(t=>({id:uid(),text:t,done:false})),createdAt:new Date().toISOString()};
+      state.plans.unshift(p); toast("Yeni plan kaydedildi 🎯");
+    }
+    resetPlanForm(); save(); renderAll();
+  });
+  $("#planCancel").onclick = resetPlanForm;
+  $("#planGrid").addEventListener("click", e=>{
+    const b=e.target.closest("[data-act]"); if(!b || b.tagName==="FORM" || b.tagName==="SELECT") return;
+    const p=state.plans.find(x=>x.id===b.dataset.id); if(!p) return;
+    const act=b.dataset.act;
+    if(act==="del-plan") destructive("Plan silindi",()=>{ state.plans=state.plans.filter(x=>x!==p); if(editingPlan===p.id) resetPlanForm(); });
+    else if(act==="edit-plan"){
+      editingPlan=p.id; $("#planTitle").value=p.title; $("#planDesc").value=p.desc; $("#planSteps").value=p.steps.map(s=>s.text).join("\n");
+      $("#planDate").value=p.date; $("#planStatus").value=p.status;
+      $("#planFormTitle").textContent="✎ Planı düzenle"; $("#planSubmit").textContent="Güncelle"; $("#planCancel").hidden=false;
+      $("#planTitle").focus(); window.scrollTo({top:0,behavior:"smooth"});
+    }
+    else if(act==="toggle-step"){ const s=p.steps.find(x=>x.id===b.dataset.step); if(s){ s.done=!s.done; syncPlanStatus(p); save(); renderAll(); if(p.status==="Tamamlandı"&&s.done) toast("Plan tamamlandı! Tebrikler 🏆"); } }
+    else if(act==="del-step"){ p.steps=p.steps.filter(x=>x.id!==b.dataset.step); syncPlanStatus(p); save(); renderAll(); }
+  });
+  $("#planGrid").addEventListener("submit", e=>{
+    const f=e.target.closest("form[data-act=add-step]"); if(!f) return; e.preventDefault();
+    const inp=f.querySelector("input"), text=inp.value.trim(); if(!text) return;
+    const p=state.plans.find(x=>x.id===f.dataset.id); if(!p) return;
+    p.steps.push({id:uid(),text,done:false}); if(p.status==="Tamamlandı") p.status="Devam ediyor";
+    save(); renderAll();
+    const nf=$(`form[data-id="${CSS.escape(p.id)}"] input`); if(nf) nf.focus();
+  });
+  $("#planGrid").addEventListener("change", e=>{
+    const s=e.target.closest("[data-act=plan-status]"); if(!s) return;
+    const p=state.plans.find(x=>x.id===s.dataset.id); if(!p) return;
+    p.status=s.value; save(); renderAll();
+    if(p.status==="Tamamlandı") toast("Bir plan daha tamamlandı! Tebrikler 🏆");
+  });
+  $("#planFilters").addEventListener("click", e=>{
+    const b=e.target.closest("[data-filter]"); if(!b) return;
+    planFilter=b.dataset.filter; $$(".filter").forEach(x=>x.classList.toggle("active",x===b)); renderPlans();
+  });
+
+  /* ================= Ayarlar & veri ================= */
+  function download(name, text, type){
+    const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type}));
+    a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  }
+  function exportJSON(){ download(`gundem-yedek-${todayKey()}.json`, JSON.stringify(state,null,2), "application/json"); toast("Yedek dosyası indirildi."); }
+  function exportICS(){
+    const icsEsc = s => String(s).replace(/[\\;,]/g,m=>"\\"+m).replace(/\n/g,"\\n");
+    const ymd = k => k.replace(/-/g,"");
+    const stamp = new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
+    const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Gundem Ajanda//TR","CALSCALE:GREGORIAN","X-WR-CALNAME:Gündem Ajanda"];
+    const add = (uidv,title,k,rec)=>{ lines.push("BEGIN:VEVENT",`UID:${uidv}@gundem`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${ymd(k)}`,`DTEND;VALUE=DATE:${ymd(addDays(k,1))}`,`SUMMARY:${icsEsc(title)}`); if(rec) lines.push("RRULE:FREQ=YEARLY"); lines.push("END:VEVENT"); };
+    state.events.forEach(ev=>add(ev.id,ev.title,baseDate(ev),ev.recurring));
+    state.plans.forEach(p=>{ if(p.date) add("plan-"+p.id,"🎯 "+p.title,p.date,false); });
+    lines.push("END:VCALENDAR");
+    download("gundem-takvim.ics", lines.join("\r\n"), "text/calendar"); toast("Takvim (.ics) indirildi.");
+  }
+  $("#settingsBtn").onclick = ()=>{
+    const s=state.settings; $("#setName").value=s.name; $("#setTheme").value=s.theme;
+    $("#setFocus").value=s.focusMin; $("#setShort").value=s.breakMin; $("#setLong").value=s.longBreakMin;
+    $("#settingsDlg").showModal();
+  };
+  $("#settingsForm").addEventListener("submit", e=>{
+    if(!e.submitter || e.submitter.value!=="save") return;
+    const s=state.settings; s.name=$("#setName").value.trim(); s.theme=$("#setTheme").value;
+    s.focusMin=clampInt($("#setFocus").value,1,120,25); s.breakMin=clampInt($("#setShort").value,1,60,5); s.longBreakMin=clampInt($("#setLong").value,1,90,15);
+    if(!timer.running) timer.remaining=modeSecs(timer.mode);
+    save(); applyTheme(); renderAll(); toast("Ayarlar kaydedildi");
+  });
+  $("#exportBtn").onclick = exportJSON;
+  $("#icsBtn").onclick = exportICS;
+  $("#printBtn").onclick = ()=>{ $("#settingsDlg").close(); setTimeout(()=>window.print(),100); };
+  $("#importBtn").onclick = ()=>$("#importFile").click();
+  $("#importFile").onchange = e=>{
+    const file=e.target.files[0]; if(!file) return;
+    const reader=new FileReader();
+    reader.onload=()=>{
+      try{
+        const data=JSON.parse(reader.result);
+        if(!data || typeof data!=="object" || Array.isArray(data) || !("tasks" in data)) throw new Error("biçim");
+        const snap=JSON.stringify(state);
+        state=normalize(data); save(); applyTheme(); renderAll(); $("#settingsDlg").close();
+        toast("Yedek başarıyla yüklendi.",{label:"Geri al",run:()=>{ state=normalize(JSON.parse(snap)); save(); applyTheme(); renderAll(); }});
+      }catch(err){ toast("Geçersiz yedek dosyası."); }
+      e.target.value="";
+    };
+    reader.readAsText(file);
+  };
+  $("#resetBtn").onclick = ()=>{
+    if(!confirm("Tüm görevlerin, notların, planların, alışkanlıkların ve önemli günlerin silinecek. Emin misin?\n(İpucu: önce yedek almayı unutma.)")) return;
+    $("#settingsDlg").close();
+    destructive("Tüm veriler sıfırlandı", ()=>{ state=blank(); });
+  };
+  // Dialog dışına tıklayınca kapat
+  $$("dialog").forEach(d=>d.addEventListener("click", e=>{ if(e.target===d) d.close(); }));
+
+  /* ================= Komut paleti ================= */
+  let palItems = [], palIndex = 0;
+  function paletteItems(q){
+    const nq = norm(q.trim());
+    const cmds = [
+      ...VIEWS.map((v,i)=>({icon:v.icon,title:`${v.title} sayfasına git`,sub:`Kısayol: ${i+1}`,run:()=>setView(v.id)})),
+      {icon:"➕",title:"Yeni görev ekle",sub:"Günlük sayfasında",run:()=>{ gotoDay(todayKey(),"daily"); setTimeout(()=>$("#taskInput").focus(),60); }},
+      {icon:timer.running?"⏸":"▶",title:timer.running?"Odak zamanlayıcısını duraklat":"Odak zamanlayıcısını başlat",run:()=>timer.running?pauseTimer():startTimer()},
+      {icon:"🌗",title:"Temayı değiştir",sub:"Otomatik → Açık → Koyu",run:cycleTheme},
+      {icon:"↧",title:"Verileri yedekle (.json)",run:exportJSON},
+      {icon:"📆",title:"Takvimi .ics olarak indir",sub:"Google/Apple/Outlook takvimine eklenebilir",run:exportICS}
+    ];
+    if(!nq) return [{section:"Komutlar"},...cmds];
+    const out = [];
+    const c = cmds.filter(x=>norm(x.title).includes(nq));
+    if(c.length) out.push({section:"Komutlar"},...c);
+    const tasks = [];
+    Object.keys(state.tasks).sort().reverse().forEach(k=>state.tasks[k].forEach(t=>{ if(norm(t.text+" "+t.note).includes(nq)) tasks.push({icon:t.done?"✅":"⬜",title:t.text,sub:fmtLong(k),run:()=>gotoDay(k,"daily")}); }));
+    if(tasks.length) out.push({section:"Görevler"},...tasks.slice(0,8));
+    const notes = [];
+    Object.keys(state.notes).sort().reverse().forEach(k=>{ const n=state.notes[k]; if(n && norm(n).includes(nq)){ const i=norm(n).indexOf(nq); notes.push({icon:"📝",title:"…"+n.slice(Math.max(0,i-20),i+60).replace(/\s+/g," ")+"…",sub:"Günlük not · "+fmtLong(k),run:()=>gotoDay(k,"daily")}); } });
+    if(notes.length) out.push({section:"Notlar"},...notes.slice(0,5));
+    const plans = state.plans.filter(p=>norm(p.title+" "+p.desc+" "+p.steps.map(s=>s.text).join(" ")).includes(nq)).map(p=>({icon:"🎯",title:p.title,sub:"Plan · "+p.status,run:()=>setView("plans")}));
+    if(plans.length) out.push({section:"Planlar"},...plans.slice(0,5));
+    const evs = state.events.filter(ev=>norm(ev.title+" "+ev.type).includes(nq)).map(ev=>({icon:"🎉",title:ev.title,sub:ev.type,run:()=>{ const n=nextOccurrence(ev,todayKey())||baseDate(ev); calCursor=n.slice(0,7)+"-01"; renderCalendar(); setView("calendar"); }}));
+    if(evs.length) out.push({section:"Önemli günler"},...evs.slice(0,5));
+    const hs = state.habits.filter(h=>norm(h.name).includes(nq)).map(h=>({icon:h.icon,title:h.name,sub:"Alışkanlık",run:()=>setView("habits")}));
+    if(hs.length) out.push({section:"Alışkanlıklar"},...hs);
+    return out.length ? out : [{section:"Sonuç"},{icon:"🔍",title:"Eşleşme bulunamadı",sub:"Farklı bir kelime dene",run:()=>{}}];
+  }
+  function renderPalette(){
+    palItems = paletteItems($("#palInput").value);
+    const selectable = palItems.filter(x=>!x.section);
+    if(palIndex>=selectable.length) palIndex = Math.max(0,selectable.length-1);
+    let n = -1;
+    $("#palList").innerHTML = palItems.map(it=>{
+      if(it.section) return `<li class="pal-section" role="presentation">${esc(it.section)}</li>`;
+      n++; return `<li class="pal-item ${n===palIndex?"sel":""}" role="option" data-i="${n}"><span class="pi">${esc(it.icon)}</span><span><b>${esc(it.title)}</b>${it.sub?`<small>${esc(it.sub)}</small>`:""}</span></li>`;
+    }).join("");
+    const sel = $("#palList .sel"); if(sel) sel.scrollIntoView({block:"nearest"});
+  }
+  function runPalette(i){
+    const it = palItems.filter(x=>!x.section)[i]; if(!it) return;
+    $("#palette").close(); it.run();
+  }
+  function openPalette(){ $("#palInput").value=""; palIndex=0; renderPalette(); $("#palette").showModal(); $("#palInput").focus(); }
+  $("#searchBtn").onclick = openPalette;
+  $("#palInput").addEventListener("input", ()=>{ palIndex=0; renderPalette(); });
+  $("#palInput").addEventListener("keydown", e=>{
+    const count = palItems.filter(x=>!x.section).length;
+    if(e.key==="ArrowDown"){ e.preventDefault(); palIndex=(palIndex+1)%Math.max(1,count); renderPalette(); }
+    else if(e.key==="ArrowUp"){ e.preventDefault(); palIndex=(palIndex-1+count)%Math.max(1,count); renderPalette(); }
+    else if(e.key==="Enter"){ e.preventDefault(); runPalette(palIndex); }
+  });
+  $("#palList").addEventListener("click", e=>{ const li=e.target.closest("[data-i]"); if(li) runPalette(Number(li.dataset.i)); });
+
+  /* ================= Klavye kısayolları ================= */
+  document.addEventListener("keydown", e=>{
+    if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==="k"){ e.preventDefault(); if(!$("#palette").open) openPalette(); return; }
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
+    if(typing || $("dialog[open]") || e.ctrlKey || e.metaKey || e.altKey) return;
+    if(e.key==="/"){ e.preventDefault(); openPalette(); }
+    else if(e.key==="n"){ e.preventDefault(); setView("daily"); $("#taskInput").focus(); }
+    else if(e.key==="t"){ gotoDay(todayKey()); }
+    else if(/^[1-7]$/.test(e.key)){ setView(VIEWS[Number(e.key)-1].id); }
+  });
+
+  /* ================= Başlat ================= */
+  CATS.forEach(c=>{ [$("#taskCategory"),$("#tdCat")].forEach(sel=>{ const o=document.createElement("option"); o.value=c; o.textContent=c; sel.appendChild(o); }); });
+  const dayOfYear = Math.floor((new Date()-new Date(new Date().getFullYear(),0,0))/86400000);
+  $("#quote").textContent = `“${QUOTES[dayOfYear % QUOTES.length]}”`;
+  applyTheme(); renderColors(); renderQuickHint();
+  renderAll(); save();
+  const hashView = location.hash.slice(1);
+  setView(VIEWS.some(v=>v.id===hashView) ? hashView : "overview", true);
+  // Gece yarısı gün değişimini yakala
+  setInterval(()=>{ if(todayKey()!==lastToday){ lastToday=todayKey(); carryHidden=false; renderAll(); } }, 60000);
+
+  /* ================= PWA Kaydı ve Kurulum ================= */
+  if("serviceWorker" in navigator && location.protocol!=="file:"){
+    window.addEventListener("load", ()=>{ navigator.serviceWorker.register("./sw.js").catch(()=>{}); });
+  }
+  let deferredInstallPrompt = null;
+  const installBtn = $("#installBtn");
+  window.addEventListener("beforeinstallprompt", e=>{
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    if(installBtn) installBtn.hidden = false;
+  });
+  if(installBtn){
+    installBtn.addEventListener("click", async ()=>{
+      if(!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      installBtn.hidden = true;
+      if(outcome==="accepted") toast("Uygulama yükleniyor…");
+    });
+  }
+  window.addEventListener("appinstalled", ()=>{
+    deferredInstallPrompt = null;
+    if(installBtn) installBtn.hidden = true;
+    toast("Gündem uygulama olarak eklendi!");
+  });
+})();
+</script>
 </body>
 </html>
